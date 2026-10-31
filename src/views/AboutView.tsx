@@ -9,13 +9,10 @@ interface AboutViewProps {
 
 export const AboutView: React.FC<AboutViewProps> = ({ onNavigate, onOpenWhatsApp }) => {
   return (
-    <div className="max-w-4xl mx-auto px-6 sm:px-10 lg:px-12 py-10 sm:py-16 space-y-16">
+    <div className="max-w-4xl mx-auto px-8 sm:px-10 py-10 sm:py-16 space-y-16">
       
       {/* 1. Header */}
       <div className="space-y-3 border-b border-[#263A3A]/10 pb-8">
-        <span className="text-[11px] font-semibold uppercase tracking-widest text-[#1F9998] font-heading block">
-          Filosofi & Ruang
-        </span>
         <h1 className="font-heading font-semibold text-3xl sm:text-5xl text-[#263A3A] tracking-tight">
           Cerita di Balik Dee Aksara
         </h1>

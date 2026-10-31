@@ -33,13 +33,10 @@ export const MenuView: React.FC<MenuViewProps> = ({
   }, [selectedCategory, searchQuery]);
 
   return (
-    <div className="max-w-4xl mx-auto px-6 sm:px-10 lg:px-12 py-10 sm:py-16 space-y-12">
+    <div className="max-w-4xl mx-auto px-8 sm:px-10 py-10 sm:py-16 space-y-12">
       
       {/* 1. Header (Minimalist & Pure Display) */}
       <div className="space-y-3 border-b border-[#263A3A]/10 pb-8">
-        <span className="text-[11px] font-semibold uppercase tracking-widest text-[#1F9998] font-heading block">
-          Digital Showcase
-        </span>
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div>
             <h1 className="font-heading font-semibold text-3xl sm:text-4xl text-[#263A3A] tracking-tight">

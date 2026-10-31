@@ -18,18 +18,13 @@ export const HomeView: React.FC<HomeViewProps> = ({
   const activePromo = PROMOTIONS[0];
 
   return (
-    <div className="max-w-4xl mx-auto px-6 sm:px-10 lg:px-12 py-10 sm:py-16 space-y-24">
+    <div className="max-w-4xl mx-auto px-8 sm:px-10 py-10 sm:py-16 space-y-24">
       
       {/* 1. HERO SECTION (Editorial, Minimalist & Centered Elegance) */}
       <section className="space-y-10">
         
         {/* Editorial Kicker & Heading */}
         <div className="space-y-4 max-w-2xl">
-          <div className="flex items-center gap-2 text-xs font-medium tracking-widest uppercase text-[#1F9998] font-heading">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#1F9998]" />
-            <span>Dee Aksara Surabaya · Est. 2023</span>
-          </div>
-
           <h1 className="font-heading font-semibold text-3xl sm:text-5xl text-[#263A3A] tracking-tight leading-[1.15] text-balance">
             Your cozy space to study, work, and enjoy every moment.
           </h1>
@@ -95,11 +90,6 @@ export const HomeView: React.FC<HomeViewProps> = ({
       {activePromo && (
         <section className="p-6 sm:p-8 rounded-2xl bg-white border border-[#263A3A]/8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
           <div className="space-y-1.5 max-w-xl">
-            <div className="flex items-center gap-2 text-[11px] font-semibold tracking-wider uppercase text-[#1F9998]">
-              <span>Promo Aktif</span>
-              <span>·</span>
-              <span>{activePromo.discount_tag}</span>
-            </div>
             <h2 className="font-heading font-semibold text-lg text-[#263A3A]">
               {activePromo.promotion_name}
             </h2>
@@ -130,10 +120,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
       <section className="space-y-8">
         <div className="flex items-end justify-between border-b border-[#263A3A]/10 pb-4">
           <div>
-            <span className="text-[11px] font-semibold uppercase tracking-widest text-[#1F9998] font-heading block">
-              Pilihan Favorit
-            </span>
-            <h2 className="font-heading font-semibold text-2xl text-[#263A3A] mt-1">
+            <h2 className="font-heading font-semibold text-2xl text-[#263A3A]">
               Sajian Unggulan Dee Aksara
             </h2>
           </div>
@@ -171,9 +158,6 @@ export const HomeView: React.FC<HomeViewProps> = ({
       {/* 4. PHILOSOPHY & CONVENIENCE */}
       <section className="space-y-8 border-t border-[#263A3A]/10 pt-16">
         <div className="max-w-xl space-y-2">
-          <span className="text-[11px] font-semibold uppercase tracking-widest text-[#1F9998] font-heading block">
-            Kenyamanan Bekerja & Belajar
-          </span>
           <h2 className="font-heading font-semibold text-2xl text-[#263A3A]">
             Diciptakan untuk Produktivitas Tanpa Hambatan
           </h2>
@@ -222,10 +206,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
       <section className="space-y-8 border-t border-[#263A3A]/10 pt-16">
         <div className="flex items-end justify-between">
           <div>
-            <span className="text-[11px] font-semibold uppercase tracking-widest text-[#1F9998] font-heading block">
-              Dua Titik di Surabaya
-            </span>
-            <h2 className="font-heading font-semibold text-2xl text-[#263A3A] mt-1">
+            <h2 className="font-heading font-semibold text-2xl text-[#263A3A]">
               Kunjungi Cabang Dee Aksara
             </h2>
           </div>

@@ -10,7 +10,7 @@ interface FooterProps {
 export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenWhatsApp }) => {
   return (
     <footer className="border-t border-[#263A3A]/10 bg-[#F2EFE9] text-[#263A3A] text-xs">
-      <div className="max-w-4xl mx-auto px-6 sm:px-10 lg:px-12 py-12 sm:py-16 space-y-10">
+      <div className="max-w-4xl mx-auto px-8 sm:px-10 py-12 sm:py-16 space-y-10">
         
         <div className="grid grid-cols-1 sm:grid-cols-12 gap-8 items-start">
           

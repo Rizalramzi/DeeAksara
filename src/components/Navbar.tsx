@@ -26,7 +26,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentView, onNavigate, onOpenW
 
   return (
     <header className="sticky top-0 z-40 bg-[#F7F5F0]/90 backdrop-blur-md border-b border-[#263A3A]/8 transition-colors">
-      <div className="max-w-5xl mx-auto px-6 sm:px-10 lg:px-12">
+      <div className="max-w-5xl mx-auto px-8 sm:px-10">
         <div className="flex items-center justify-between h-20 gap-8">
           
           {/* Official Dee Aksara Logo */}

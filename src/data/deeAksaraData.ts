@@ -21,9 +21,11 @@ export interface Branch {
 export interface MenuItem {
   id: string;
   name: string;
-  category: 'Rice and Main Course' | 'Noodles' | 'Snacks and Sharing' | 'Coffee' | 'Non-Coffee and Tea';
-  price: number;
-  description: string;
+  category: 'Makanan' | 'Camilan' | 'Minuman';
+  subCategory: string;
+  price?: number;
+  priceOptions?: { label: string; price: number }[];
+  description?: string;
   image?: string;
   badge?: string;
   isAvailable: boolean;
@@ -103,11 +105,9 @@ export const BUSINESS_INFO = {
 
 export const MENU_CATEGORIES = [
   "All",
-  "Rice and Main Course",
-  "Noodles",
-  "Snacks and Sharing",
-  "Coffee",
-  "Non-Coffee and Tea"
+  "Makanan",
+  "Camilan",
+  "Minuman"
 ] as const;
 
 export type MenuCategoryType = typeof MENU_CATEGORIES[number];
@@ -115,131 +115,524 @@ export type MenuCategoryType = typeof MENU_CATEGORIES[number];
 export const MENU_ITEMS: MenuItem[] = [
   {
     id: "m-01",
-    name: "Nasi Ayam Bawang",
-    category: "Rice and Main Course",
-    price: 26000,
-    description: "Potongan ayam goreng renyah yang dimasak dengan bawang putih gurih melimpah, disajikan bersama nasi putih pulen hangat, irisan mentimun segar, dan sambal pedas khas.",
-    image: nasiAyamImage,
-    badge: "Favorit Pelanggan",
-    isAvailable: true,
-    variants: ["Pedas Sedang", "Ekstra Pedas (+Rp 2.000)"]
+    name: "Nasi Ayam Katsu BBQ",
+    category: "Makanan",
+    subCategory: "Nasi",
+    price: 28000,
+    description: "Ayam katsu dengan saus BBQ, nasi, dan coleslaw salad wortel serta kol dengan mayones.",
+    isAvailable: true
   },
   {
     id: "m-02",
-    name: "Nasi Ayam Mataholic",
-    category: "Rice and Main Course",
-    price: 28000,
-    description: "Ayam crispy empuk berpadu dengan siraman Sambal Matah Bali otentik yang harum serai, daun jeruk, bawang merah segar, dan perasan jeruk limau segar.",
-    badge: "Signature",
-    isAvailable: true,
-    variants: ["Normal", "Ekstra Sambal Matah (+Rp 3.000)"]
+    name: "Nasi Ayam Bawang 4.0",
+    category: "Makanan",
+    subCategory: "Nasi",
+    price: 25000,
+    description: "Ayam popcorn, nasi, timun, dan topping sambal bawang.",
+    image: nasiAyamImage,
+    badge: "Favorit Pelanggan",
+    isAvailable: true
   },
   {
     id: "m-03",
-    name: "Mie Baper",
-    category: "Noodles",
-    price: 22000,
-    description: "Mie kenyal buatan dapur Aksara dengan racikan bumbu manis-gurih pedas, taburan ayam cincang berbumbu, kerupuk pangsit renyah, dan daun bawang wangi.",
-    badge: "Best Value",
-    isAvailable: true,
-    variants: ["Level 1 (Manis Pedas)", "Level 2 (Pedas Nagih)", "Level 3 (Pedas Nampol)"]
+    name: "Nasi Ayam Mataholic",
+    category: "Makanan",
+    subCategory: "Nasi",
+    price: 25000,
+    description: "Ayam popcorn, nasi, timun, dan topping sambal matah.",
+    isAvailable: true
   },
   {
     id: "m-04",
-    name: "Mie Katsu Santuy",
-    category: "Noodles",
-    price: 27000,
-    description: "Mie lezat gurih dengan topping chicken katsu renyah berbalut tepung roti emas, irisan nori, saus katsu gurih spesial, dan taburan biji wijen.",
-    image: mieKatsuImage,
-    badge: "Rekomendasi Chef",
-    isAvailable: true,
-    variants: ["Kuah Kaldu Gurih", "Goreng Bumbu Spesial"]
+    name: "Nasi Sarden",
+    category: "Makanan",
+    subCategory: "Nasi",
+    price: 20000,
+    description: "Nasi dan telur omelette dengan topping sarden.",
+    isAvailable: true
   },
   {
     id: "m-05",
-    name: "Cireng Bumbu Rujak",
-    category: "Snacks and Sharing",
-    price: 18000,
-    description: "Cireng goreng renyah di luar dan lembut kenyal di dalam, disajikan hangat dengan cocolan bumbu rujak gula merah pedas manis gurih.",
-    badge: "Teman Belajar",
+    name: "Nasi Telur",
+    category: "Makanan",
+    subCategory: "Nasi",
+    price: 15000,
+    description: "Nasi dan telur dengan bumbu spesial, disajikan bersama kerupuk terasi.",
     isAvailable: true
   },
   {
     id: "m-06",
-    name: "Dim Sum Mentai",
-    category: "Snacks and Sharing",
-    price: 24000,
-    description: "4 potong siomay ayam udang kukus tebal dan juicy, disiram saus mentai gurih lembut beraroma smoky hasil torched dan taburan tobiko renyah.",
-    badge: "Wajib Coba",
+    name: "Mie Ayam Baper",
+    category: "Makanan",
+    subCategory: "Mie",
+    price: 25000,
+    description: "Mie goreng dengan bumbu spesial, pakcoy, kerupuk terasi, topping ayam popcorn, dan sambal bawang.",
     isAvailable: true
   },
   {
     id: "m-07",
-    name: "Platter Dee Aksara",
-    category: "Snacks and Sharing",
-    price: 32000,
-    description: "Menu kombo sharing porsi puas: kentang goreng gurih (French fries), sosis bratwurst panggang lezat, nugget ayam crispy, dilengkapi duo saus cocolan keju & barbekyu.",
-    badge: "Porsi Sharing",
+    name: "Mie Katsu Santuy",
+    category: "Makanan",
+    subCategory: "Mie",
+    price: 28000,
+    description: "Mie goreng dengan bumbu spesial, pakcoy, kerupuk terasi, topping ayam katsu, dan sambal bawang.",
+    image: mieKatsuImage,
     isAvailable: true
   },
   {
     id: "m-08",
-    name: "Kopi Susu Gelas",
-    category: "Coffee",
-    price: 18000,
-    description: "Signature house blend espresso Dee Aksara dipadukan dengan susu segar creamy dan gula aren organik. Rasa seimbang, tidak terlalu manis, cocok untuk nemenin kerja.",
-    image: kopiSusuImage,
-    badge: "Paling Laris",
-    isAvailable: true,
-    variants: ["Dingin (Ice)", "Hangat (Hot)", "Less Sugar", "Oatmilk (+Rp 6.000)"]
+    name: "Mie Kare Susu",
+    category: "Makanan",
+    subCategory: "Mie",
+    price: 20000,
+    description: "Mie kuah susu dengan cita rasa kare, telur rebus, pakcoy, nori, dan bawang goreng.",
+    isAvailable: true
   },
   {
     id: "m-09",
-    name: "Kopi Susu Literan (1L)",
-    category: "Coffee",
-    price: 75000,
-    description: "Kemasan praktis botol 1 Liter Kopi Susu Aren Aksara. Bisa untuk 4-5 gelas, pas untuk stok rapat di kantor atau teman lembur skripsi di rumah.",
-    badge: "Hemat 1 Liter",
-    isAvailable: true,
-    variants: ["Normal Aren", "Less Sweet"]
+    name: "Mie Pas Di Kantong",
+    category: "Makanan",
+    subCategory: "Mie",
+    price: 16000,
+    description: "Mie dengan bumbu spesial, pakcoy, dan kerupuk terasi.",
+    isAvailable: true
   },
   {
     id: "m-10",
-    name: "Americano / Long Black",
-    category: "Coffee",
-    price: 16000,
-    description: "Double shot espresso segar dengan crema halus berpadu air murni. Clean, bold dengan aroma roasted hazelnut yang membangkitkan fokus.",
-    isAvailable: true,
-    variants: ["Iced", "Hot"]
+    name: "Nasi",
+    category: "Makanan",
+    subCategory: "Tambahan Makanan",
+    price: 5000,
+    isAvailable: true
   },
   {
     id: "m-11",
-    name: "Matcha Latte",
-    category: "Non-Coffee and Tea",
-    price: 22000,
-    description: "Bubuk teh hijau matcha murni asal Uji Jepang dipadukan dengan fresh milk lembut. Perpaduan aroma earthy khas dan manis yang pas.",
-    image: kopiSusuImage,
-    badge: "Non-Coffee Favorit",
-    isAvailable: true,
-    variants: ["Iced", "Hot", "Ekstra Shot Matcha (+Rp 4.000)"]
+    name: "Telur",
+    category: "Makanan",
+    subCategory: "Tambahan Makanan",
+    price: 5000,
+    isAvailable: true
   },
   {
     id: "m-12",
-    name: "Assorted Artisan Tea",
-    category: "Non-Coffee and Tea",
+    name: "Sosis",
+    category: "Makanan",
+    subCategory: "Tambahan Makanan",
+    price: 5000,
+    isAvailable: true
+  },
+  {
+    id: "m-13",
+    name: "Sambal",
+    category: "Makanan",
+    subCategory: "Tambahan Makanan",
+    price: 3000,
+    isAvailable: true
+  },
+  {
+    id: "m-14",
+    name: "Kerupuk",
+    category: "Makanan",
+    subCategory: "Tambahan Makanan",
+    price: 3000,
+    isAvailable: true
+  },
+  {
+    id: "m-15",
+    name: "Platter Laris",
+    category: "Camilan",
+    subCategory: "Camilan",
+    price: 28000,
+    description: "Kentang goreng, gyoza, spring roll, dan onion ring.",
+    badge: "Favorit",
+    isAvailable: true
+  },
+  {
+    id: "m-16",
+    name: "Roti Panggang Bae",
+    category: "Camilan",
+    subCategory: "Camilan",
+    price: 28000,
+    description: "Roti panggang klasik, sosis, lettuce, timun, tomat, jagung, dan telur omelette.",
+    isAvailable: true
+  },
+  {
+    id: "m-17",
+    name: "Roti Panggang",
+    category: "Camilan",
+    subCategory: "Camilan",
     price: 16000,
-    description: "Seduhan daun teh berkualitas tinggi pilihan: Earl Grey wangi bergamot, Jasmine Green Tea yang menenangkan, atau Peach Lychee Iced Tea yang menyegarkan dahaga.",
+    description: "Roti panggang klasik dengan pilihan rasa vanila, cokelat, dan keju.",
     isAvailable: true,
-    variants: ["Peach Lychee Iced Tea", "Earl Grey", "Jasmine Blossom", "Chamomile Mint"]
+    variants: ["Vanila", "Cokelat", "Keju"]
+  },
+  {
+    id: "m-18",
+    name: "Usus Kriyuk",
+    category: "Camilan",
+    subCategory: "Camilan",
+    price: 10000,
+    isAvailable: true
+  },
+  {
+    id: "m-19",
+    name: "Basreng Pedaz",
+    category: "Camilan",
+    subCategory: "Camilan",
+    price: 8000,
+    isAvailable: true
+  },
+  {
+    id: "m-20",
+    name: "Keripik Kaca Pedaz",
+    category: "Camilan",
+    subCategory: "Camilan",
+    price: 5000,
+    isAvailable: true
+  },
+  {
+    id: "m-21",
+    name: "Kentang Goreng",
+    category: "Camilan",
+    subCategory: "Camilan",
+    price: 18000,
+    isAvailable: true
+  },
+  {
+    id: "m-22",
+    name: "Cireng",
+    category: "Camilan",
+    subCategory: "Camilan",
+    price: 16000,
+    isAvailable: true
+  },
+  {
+    id: "m-23",
+    name: "Otak-Otak",
+    category: "Camilan",
+    subCategory: "Camilan",
+    price: 16000,
+    isAvailable: true
+  },
+  {
+    id: "m-24",
+    name: "Salad Lab",
+    category: "Camilan",
+    subCategory: "Camilan",
+    price: 28000,
+    isAvailable: true
+  },
+  {
+    id: "m-25",
+    name: "Donat",
+    category: "Camilan",
+    subCategory: "Camilan",
+    price: 8000,
+    description: "Pilihan topping: keju, gula bubuk, atau cokelat meses.",
+    isAvailable: true,
+    variants: ["Keju", "Gula Bubuk", "Cokelat Meses"]
+  },
+  {
+    id: "m-26",
+    name: "Cheese Cake",
+    category: "Camilan",
+    subCategory: "Camilan",
+    price: 25000,
+    isAvailable: true
+  },
+  {
+    id: "m-27",
+    name: "Dimsay",
+    category: "Camilan",
+    subCategory: "Camilan",
+    price: 16000,
+    description: "Dimsum dengan saus mentai.",
+    isAvailable: true
+  },
+  {
+    id: "m-28",
+    name: "Kopi Aren",
+    category: "Minuman",
+    subCategory: "Kopi",
+    price: 20000,
+    image: kopiSusuImage,
+    isAvailable: true,
+    variants: ["Ice"]
+  },
+  {
+    id: "m-29",
+    name: "Kopi Hazelnut",
+    category: "Minuman",
+    subCategory: "Kopi",
+    price: 20000,
+    isAvailable: true,
+    variants: ["Ice"]
+  },
+  {
+    id: "m-30",
+    name: "Kopi Matcha",
+    category: "Minuman",
+    subCategory: "Kopi",
+    price: 20000,
+    isAvailable: true,
+    variants: ["Ice"]
+  },
+  {
+    id: "m-31",
+    name: "Spanish Latte",
+    category: "Minuman",
+    subCategory: "Kopi",
+    price: 16000,
+    isAvailable: true,
+    variants: ["Ice"]
+  },
+  {
+    id: "m-32",
+    name: "Es Kopi / Americano",
+    category: "Minuman",
+    subCategory: "Kopi",
+    price: 13000,
+    isAvailable: true,
+    variants: ["Ice"]
+  },
+  {
+    id: "m-33",
+    name: "Kopi Butter",
+    category: "Minuman",
+    subCategory: "Kopi",
+    price: 16000,
+    isAvailable: true,
+    variants: ["Hot"]
+  },
+  {
+    id: "m-34",
+    name: "Kopi Susu Tubruk",
+    category: "Minuman",
+    subCategory: "Kopi",
+    price: 12000,
+    isAvailable: true,
+    variants: ["Hot"]
+  },
+  {
+    id: "m-35",
+    name: "Kopi Tubruk",
+    category: "Minuman",
+    subCategory: "Kopi",
+    price: 8000,
+    isAvailable: true,
+    variants: ["Hot"]
+  },
+  {
+    id: "m-36",
+    name: "Extra Shoot",
+    category: "Minuman",
+    subCategory: "Tambahan Kopi",
+    price: 5000,
+    isAvailable: true
+  },
+  {
+    id: "m-37",
+    name: "Extra Aren",
+    category: "Minuman",
+    subCategory: "Tambahan Kopi",
+    price: 3000,
+    isAvailable: true
+  },
+  {
+    id: "m-38",
+    name: "Matcha",
+    category: "Minuman",
+    subCategory: "Non Kopi",
+    priceOptions: [
+      { label: "Ice", price: 18000 },
+      { label: "Hot", price: 18000 }
+    ],
+    image: kopiSusuImage,
+    isAvailable: true
+  },
+  {
+    id: "m-39",
+    name: "Soklat",
+    category: "Minuman",
+    subCategory: "Non Kopi",
+    priceOptions: [
+      { label: "Ice", price: 15000 },
+      { label: "Hot", price: 18000 }
+    ],
+    isAvailable: true
+  },
+  {
+    id: "m-40",
+    name: "Soklat Hazelnut",
+    category: "Minuman",
+    subCategory: "Non Kopi",
+    priceOptions: [
+      { label: "Ice", price: 18000 },
+      { label: "Hot", price: 20000 }
+    ],
+    isAvailable: true
+  },
+  {
+    id: "m-41",
+    name: "Mochacino",
+    category: "Minuman",
+    subCategory: "Non Kopi",
+    priceOptions: [
+      { label: "Ice", price: 18000 },
+      { label: "Hot", price: 20000 }
+    ],
+    isAvailable: true
+  },
+  {
+    id: "m-42",
+    name: "Leci Yakult",
+    category: "Minuman",
+    subCategory: "Non Kopi",
+    price: 18000,
+    isAvailable: true
+  },
+  {
+    id: "m-43",
+    name: "Cocopandan Yakult",
+    category: "Minuman",
+    subCategory: "Non Kopi",
+    price: 18000,
+    isAvailable: true
+  },
+  {
+    id: "m-44",
+    name: "Es Setrup",
+    category: "Minuman",
+    subCategory: "Non Kopi",
+    price: 12000,
+    isAvailable: true
+  },
+  {
+    id: "m-45",
+    name: "Joshua",
+    category: "Minuman",
+    subCategory: "Non Kopi",
+    price: 12000,
+    isAvailable: true
+  },
+  {
+    id: "m-46",
+    name: "Soda Gembira",
+    category: "Minuman",
+    subCategory: "Non Kopi",
+    price: 15000,
+    isAvailable: true
+  },
+  {
+    id: "m-47",
+    name: "Coffee Beer",
+    category: "Minuman",
+    subCategory: "Non Kopi",
+    price: 15000,
+    isAvailable: true
+  },
+  {
+    id: "m-48",
+    name: "Air Mineral",
+    category: "Minuman",
+    subCategory: "Non Kopi",
+    price: 8000,
+    isAvailable: true
+  },
+  {
+    id: "m-49",
+    name: "Teh Kayu Manis",
+    category: "Minuman",
+    subCategory: "Teh & Tradisional",
+    priceOptions: [
+      { label: "Ice", price: 12000 },
+      { label: "Hot", price: 12000 }
+    ],
+    isAvailable: true
+  },
+  {
+    id: "m-50",
+    name: "Teh Lemon",
+    category: "Minuman",
+    subCategory: "Teh & Tradisional",
+    priceOptions: [
+      { label: "Ice", price: 15000 },
+      { label: "Hot", price: 15000 }
+    ],
+    isAvailable: true
+  },
+  {
+    id: "m-51",
+    name: "Teh Susu",
+    category: "Minuman",
+    subCategory: "Teh & Tradisional",
+    priceOptions: [
+      { label: "Ice", price: 15000 },
+      { label: "Hot", price: 15000 }
+    ],
+    isAvailable: true
+  },
+  {
+    id: "m-52",
+    name: "Teh",
+    category: "Minuman",
+    subCategory: "Teh & Tradisional",
+    priceOptions: [
+      { label: "Ice", price: 8000 },
+      { label: "Hot", price: 8000 }
+    ],
+    isAvailable: true
+  },
+  {
+    id: "m-53",
+    name: "Teh Thailand (Thai Tea)",
+    category: "Minuman",
+    subCategory: "Teh & Tradisional",
+    price: 18000,
+    isAvailable: true
+  },
+  {
+    id: "m-54",
+    name: "Teh Leci",
+    category: "Minuman",
+    subCategory: "Teh & Tradisional",
+    price: 15000,
+    isAvailable: true
+  },
+  {
+    id: "m-55",
+    name: "Sekoteng",
+    category: "Minuman",
+    subCategory: "Teh & Tradisional",
+    price: 15000,
+    isAvailable: true
+  },
+  {
+    id: "m-56",
+    name: "Wedang Uwuh",
+    category: "Minuman",
+    subCategory: "Teh & Tradisional",
+    price: 15000,
+    isAvailable: true
   }
 ];
+
+export const formatMenuPrice = (item: MenuItem): string => {
+  if (item.priceOptions?.length) {
+    return item.priceOptions
+      .map(({ label, price }) => `${label} ${formatRupiah(price)}`)
+      .join(' / ');
+  }
+
+  return item.price === undefined ? '' : formatRupiah(item.price);
+};
 
 export const PROMOTIONS: Promotion[] = [
   {
     promotion_id: "promo-01",
     promotion_name: "Paket Belajar Hemat (Combo Nasi + Kopi)",
-    subtitle: "Pilihan Nasi Favorit + Kopi Susu Gelas Segar",
-    description: "Nikmati kombinasi mengenyangkan Nasi Ayam Bawang / Nasi Ayam Mataholic plus Kopi Susu Gelas dingin dengan harga spesial hemat.",
+    subtitle: "Pilihan Nasi Favorit + Kopi Aren Segar",
+    description: "Nikmati kombinasi mengenyangkan Nasi Ayam Bawang 4.0 / Nasi Ayam Mataholic plus Kopi Aren dingin dengan harga spesial hemat.",
     discount_tag: "Hemat Rp 6.000",
     start_date: "01 Nov 2026",
     end_date: "30 Nov 2026",
@@ -271,7 +664,7 @@ export const PROMOTIONS: Promotion[] = [
     promotion_id: "promo-03",
     promotion_name: "Nongkrong Sharing Platter & 2 Iced Tea",
     subtitle: "Platter Lengkap + 2 Es Teh Buat Berdua",
-    description: "Momen ngobrol bareng teman makin seru dengan Platter Dee Aksara (kentang, sosis, nugget) ditambah 2 gelas Iced Artisan Tea.",
+    description: "Momen ngobrol bareng teman makin seru dengan Platter Laris (kentang, gyoza, spring roll, dan onion ring) ditambah 2 gelas es teh.",
     discount_tag: "Hemat Rp 10.000",
     start_date: "01 Nov 2026",
     end_date: "15 Des 2026",
@@ -279,7 +672,7 @@ export const PROMOTIONS: Promotion[] = [
     terms_and_conditions: [
       "Berlaku setiap hari tanpa batasan jam kunjungan.",
       "Berlaku di cabang Ketintang dan Pandugo.",
-      "Bisa upgrade minuman teh ke Kopi Susu dengan tambahan biaya penyesuaian."
+      "Bisa upgrade minuman teh ke Kopi Aren dengan tambahan biaya penyesuaian."
     ]
   }
 ];

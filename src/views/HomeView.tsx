@@ -15,7 +15,9 @@ export const HomeView: React.FC<HomeViewProps> = ({
   onSelectProduct,
   onOpenWhatsApp
 }) => {
-  const featuredProducts = MENU_ITEMS.slice(0, 4);
+  const featuredProducts = MENU_ITEMS.filter((product) =>
+    ['m-02', 'm-06', 'm-15', 'm-28'].includes(product.id)
+  );
   const activePromo = PROMOTIONS[0];
 
   return (
@@ -134,8 +136,8 @@ export const HomeView: React.FC<HomeViewProps> = ({
           </button>
         </div>
 
-        {/* 2x2 Grid Display Only */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+        {/* Featured menu grid */}
+        <div className="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4">
           {featuredProducts.map((product) => (
             <ProductCard
               key={product.id}
@@ -197,7 +199,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
               04. Hidangan Nikmat & Aneka Minuman
             </div>
             <p>
-              Kombinasi makanan gurih seperti Nasi Ayam Bawang, camilan renyah, dan racikan kopi susu aren khas yang menyegarkan.
+              Kombinasi makanan gurih seperti Nasi Ayam Bawang 4.0, camilan renyah, dan Kopi Aren khas yang menyegarkan.
             </p>
           </div>
         </div>

@@ -4,7 +4,8 @@ import {
   MENU_ITEMS, 
   MENU_CATEGORIES, 
   MenuCategoryType, 
-  MenuItem 
+  MenuItem,
+  formatMenuPrice
 } from '../data/deeAksaraData';
 import { ProductCard } from '../components/ProductCard';
 
@@ -26,8 +27,9 @@ export const MenuView: React.FC<MenuViewProps> = ({
       const matchCategory = selectedCategory === 'All' || item.category === selectedCategory;
       const matchQuery = 
         item.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        item.description.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        item.category.toLowerCase().includes(searchQuery.toLowerCase());
+        (item.description?.toLowerCase().includes(searchQuery.toLowerCase()) ?? false) ||
+        item.category.toLowerCase().includes(searchQuery.toLowerCase()) ||
+        item.subCategory.toLowerCase().includes(searchQuery.toLowerCase());
       return matchCategory && matchQuery;
     });
   }, [selectedCategory, searchQuery]);
@@ -81,7 +83,7 @@ export const MenuView: React.FC<MenuViewProps> = ({
             type="text"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder="Cari sajian (misal: Nasi Ayam, Mie Baper, Kopi Susu)..."
+            placeholder="Cari sajian (misal: Nasi Ayam, Mie Ayam Baper, Kopi Aren)..."
             className="w-full pl-10 pr-4 py-2.5 rounded-full border border-[#263A3A]/15 bg-white text-xs text-[#263A3A] placeholder:text-[#263A3A]/40 focus:outline-none focus:border-[#1F9998]"
           />
           {searchQuery && (
@@ -122,7 +124,7 @@ export const MenuView: React.FC<MenuViewProps> = ({
       {filteredItems.length > 0 ? (
         viewMode === 'grid' ? (
           /* Grid View with max 2 rows clamp */
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+          <div className="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4">
             {filteredItems.map((product) => (
               <ProductCard
                 key={product.id}
@@ -144,17 +146,22 @@ export const MenuView: React.FC<MenuViewProps> = ({
                   <h3 className="font-heading font-semibold text-base text-[#263A3A] group-hover:text-[#1F9998] transition-colors">
                     {product.name}
                   </h3>
+                  <span className="text-xs font-semibold text-[#1F9998] text-right shrink-0">
+                    {formatMenuPrice(product)}
+                  </span>
                   {product.badge && (
                     <span className="text-[10px] text-[#1F9998] bg-[#E3EDE9] px-2 py-0.5 rounded font-medium">
                       {product.badge}
                     </span>
                   )}
                 </div>
-                <p className="text-xs text-[#263A3A]/70 line-clamp-2 leading-relaxed">
-                  {product.description}
-                </p>
+                {product.description && (
+                  <p className="text-xs text-[#263A3A]/70 line-clamp-2 leading-relaxed">
+                    {product.description}
+                  </p>
+                )}
                 <div className="flex items-center justify-between text-[11px] text-[#263A3A]/50 pt-0.5">
-                  <span>{product.category}</span>
+                  <span>{product.category} · {product.subCategory}</span>
                   <span className="flex items-center gap-0.5 text-[#1F9998] font-medium group-hover:underline">
                     <span>Lihat deskripsi lengkap</span>
                     <ArrowUpRight className="w-3 h-3" />

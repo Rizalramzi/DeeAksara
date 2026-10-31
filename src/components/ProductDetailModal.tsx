@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { MenuItem, BUSINESS_INFO } from '../data/deeAksaraData';
+import { formatMenuPrice, formatRupiah, MenuItem, BUSINESS_INFO } from '../data/deeAksaraData';
 import { X, ArrowUpRight, Check, Coffee } from 'lucide-react';
 
 interface ProductDetailModalProps {
@@ -65,7 +65,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({ product,
           <div className="p-6 sm:p-7 space-y-5">
             <div className="space-y-1">
               <div className="flex items-center justify-between text-xs text-[#263A3A]/50">
-                <span>{product.category}</span>
+                <span>{product.category} · {product.subCategory}</span>
                 <span>{product.isAvailable ? 'Menu Tersedia' : 'Habis Sementara'}</span>
               </div>
 
@@ -73,27 +73,32 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({ product,
                 <h2 className="font-heading font-semibold text-2xl text-[#263A3A]">
                   {product.name}
                 </h2>
+                <p className="text-sm font-semibold text-[#1F9998]">
+                  {formatMenuPrice(product)}
+                </p>
               </div>
             </div>
 
             {/* Complete Full Description */}
-            <div className="space-y-1.5">
-              <span className="text-[11px] font-semibold uppercase tracking-wider text-[#263A3A]/60 block font-heading">
-                Deskripsi Lengkap
-              </span>
-              <p className="text-xs sm:text-sm text-[#263A3A]/80 leading-relaxed">
-                {product.description}
-              </p>
-            </div>
+            {product.description && (
+              <div className="space-y-1.5">
+                <span className="text-[11px] font-semibold uppercase tracking-wider text-[#263A3A]/60 block font-heading">
+                  Deskripsi Lengkap
+                </span>
+                <p className="text-xs sm:text-sm text-[#263A3A]/80 leading-relaxed">
+                  {product.description}
+                </p>
+              </div>
+            )}
 
             {/* Variants */}
-            {product.variants && product.variants.length > 0 && (
+            {((product.variants?.length ?? 0) > 0 || (product.priceOptions?.length ?? 0) > 0) && (
               <div className="space-y-2 pt-2 border-t border-[#263A3A]/8">
                 <span className="text-[11px] font-semibold uppercase tracking-wider text-[#263A3A]/60 block font-heading">
                   Pilihan Varian / Penyajian
                 </span>
                 <div className="flex flex-wrap gap-2">
-                  {product.variants.map((v) => (
+                  {product.variants?.map((v) => (
                     <button
                       key={v}
                       type="button"
@@ -106,6 +111,21 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({ product,
                     >
                       {selectedVariant === v && <Check className="w-3 h-3" />}
                       <span>{v}</span>
+                    </button>
+                  ))}
+                  {product.priceOptions?.map(({ label, price }) => (
+                    <button
+                      key={label}
+                      type="button"
+                      onClick={() => setSelectedVariant(label === selectedVariant ? null : label)}
+                      className={`text-xs px-3 py-1.5 rounded-lg border transition-all flex items-center gap-1.5 ${
+                        selectedVariant === label
+                          ? 'border-[#1F9998] bg-[#E3EDE9] text-[#1F9998] font-medium'
+                          : 'border-[#263A3A]/15 text-[#263A3A]/80 hover:border-[#263A3A]/30'
+                      }`}
+                    >
+                      {selectedVariant === label && <Check className="w-3 h-3" />}
+                      <span>{label} · {formatRupiah(price)}</span>
                     </button>
                   ))}
                 </div>

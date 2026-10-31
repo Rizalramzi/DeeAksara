@@ -111,7 +111,7 @@ export const AboutView: React.FC<AboutViewProps> = ({ onNavigate, onOpenWhatsApp
           <div className="rounded-xl overflow-hidden aspect-square border border-[#263A3A]/10 bg-[#EAE8E1]">
             <img
               src={nasiAyamImage}
-              alt="Nasi Ayam Bawang"
+              alt="Nasi Ayam Bawang 4.0"
               loading="lazy"
               decoding="async"
               className="w-full h-full object-cover"

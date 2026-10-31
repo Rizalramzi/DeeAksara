@@ -1,0 +1,7 @@
+{
+  "name": "Dee Aksara Official Website",
+  "description": "Website resmi dan digital menu Dee Aksara Cafe Surabaya. Tempat nyaman untuk belajar, bekerja, dan menikmati hidangan nikmat di cabang Ketintang & Pandugo.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
+

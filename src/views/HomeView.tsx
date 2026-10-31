@@ -31,7 +31,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
           </h1>
 
           <p className="text-sm sm:text-base text-[#263A3A]/75 leading-relaxed font-body">
-            Kafe bernuansa tenang di Surabaya Selatan dan Timur. Dirancang dengan stopkontak di setiap sudut, koneksi internet berkecepatan tinggi, serta aneka hidangan hangat dan kopi susu khas gula aren.
+            Tempat di mana setiap tegukan punya cerita. Racikan kopiterbaik,suasana hangat, dan momen yang tak terlupakan menunggumu disini.
           </p>
 
           <div className="pt-2 flex flex-wrap items-center gap-4 text-xs font-medium">

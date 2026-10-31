@@ -1,3 +1,7 @@
+import nasiAyamImage from '../assets/images/food_nasi_ayam_bawang_1793449600900.webp';
+import mieKatsuImage from '../assets/images/food_mie_baper_katsu_1793449602443.webp';
+import kopiSusuImage from '../assets/images/beverage_kopi_susu_matcha_1793449602583.webp';
+
 export interface Branch {
   id: string;
   name: string;
@@ -115,7 +119,7 @@ export const MENU_ITEMS: MenuItem[] = [
     category: "Rice and Main Course",
     price: 26000,
     description: "Potongan ayam goreng renyah yang dimasak dengan bawang putih gurih melimpah, disajikan bersama nasi putih pulen hangat, irisan mentimun segar, dan sambal pedas khas.",
-    image: "/src/assets/images/food_nasi_ayam_bawang_1793449600900.jpg",
+    image: nasiAyamImage,
     badge: "Favorit Pelanggan",
     isAvailable: true,
     variants: ["Pedas Sedang", "Ekstra Pedas (+Rp 2.000)"]
@@ -146,7 +150,7 @@ export const MENU_ITEMS: MenuItem[] = [
     category: "Noodles",
     price: 27000,
     description: "Mie lezat gurih dengan topping chicken katsu renyah berbalut tepung roti emas, irisan nori, saus katsu gurih spesial, dan taburan biji wijen.",
-    image: "/src/assets/images/food_mie_baper_katsu_1793449602443.jpg",
+    image: mieKatsuImage,
     badge: "Rekomendasi Chef",
     isAvailable: true,
     variants: ["Kuah Kaldu Gurih", "Goreng Bumbu Spesial"]
@@ -184,7 +188,7 @@ export const MENU_ITEMS: MenuItem[] = [
     category: "Coffee",
     price: 18000,
     description: "Signature house blend espresso Dee Aksara dipadukan dengan susu segar creamy dan gula aren organik. Rasa seimbang, tidak terlalu manis, cocok untuk nemenin kerja.",
-    image: "/src/assets/images/beverage_kopi_susu_matcha_1793449602583.jpg",
+    image: kopiSusuImage,
     badge: "Paling Laris",
     isAvailable: true,
     variants: ["Dingin (Ice)", "Hangat (Hot)", "Less Sugar", "Oatmilk (+Rp 6.000)"]
@@ -214,7 +218,7 @@ export const MENU_ITEMS: MenuItem[] = [
     category: "Non-Coffee and Tea",
     price: 22000,
     description: "Bubuk teh hijau matcha murni asal Uji Jepang dipadukan dengan fresh milk lembut. Perpaduan aroma earthy khas dan manis yang pas.",
-    image: "/src/assets/images/beverage_kopi_susu_matcha_1793449602583.jpg",
+    image: kopiSusuImage,
     badge: "Non-Coffee Favorit",
     isAvailable: true,
     variants: ["Iced", "Hot", "Ekstra Shot Matcha (+Rp 4.000)"]

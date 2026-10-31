@@ -3,18 +3,42 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import React, { useState, useEffect } from 'react';
+import React, { Suspense, lazy, useState, useEffect } from 'react';
 import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
 import { WhatsAppModal } from './components/WhatsAppModal';
 import { ProductDetailModal } from './components/ProductDetailModal';
 import { HomeView } from './views/HomeView';
-import { MenuView } from './views/MenuView';
-import { PromotionsView } from './views/PromotionsView';
-import { AboutView } from './views/AboutView';
-import { BranchesView } from './views/BranchesView';
 import { MenuItem } from './data/deeAksaraData';
 import { MessageCircle } from 'lucide-react';
+
+const MenuView = lazy(() => import('./views/MenuView').then(({ MenuView }) => ({ default: MenuView })));
+const PromotionsView = lazy(() => import('./views/PromotionsView').then(({ PromotionsView }) => ({ default: PromotionsView })));
+const AboutView = lazy(() => import('./views/AboutView').then(({ AboutView }) => ({ default: AboutView })));
+const BranchesView = lazy(() => import('./views/BranchesView').then(({ BranchesView }) => ({ default: BranchesView })));
+
+const pageMetadata: Record<string, { title: string; description: string }> = {
+  home: {
+    title: 'Dee Aksara Surabaya | Kafe, Menu, dan Promo',
+    description: 'Temukan menu, promo, dan lokasi Dee Aksara, kafe nyaman untuk belajar dan bekerja di Ketintang dan Pandugo, Surabaya.'
+  },
+  menu: {
+    title: 'Menu Dee Aksara | Makanan dan Minuman di Surabaya',
+    description: 'Jelajahi menu makanan, kopi, dan minuman Dee Aksara di Ketintang dan Pandugo, Surabaya.'
+  },
+  promotions: {
+    title: 'Promo Dee Aksara | Penawaran Kafe di Surabaya',
+    description: 'Lihat promo dan penawaran terbaru Dee Aksara Cafe untuk cabang Ketintang dan Pandugo, Surabaya.'
+  },
+  about: {
+    title: 'Cerita Dee Aksara | Kafe untuk Belajar dan Bekerja',
+    description: 'Kenali cerita dan fasilitas Dee Aksara, ruang nyaman untuk belajar dan bekerja di Surabaya.'
+  },
+  branches: {
+    title: 'Lokasi Dee Aksara | Ketintang dan Pandugo, Surabaya',
+    description: 'Temukan alamat, jam buka, dan petunjuk arah ke cabang Dee Aksara Ketintang dan Pandugo di Surabaya.'
+  }
+};
 
 export default function App() {
   const [currentView, setCurrentView] = useState<string>('home');
@@ -37,6 +61,16 @@ export default function App() {
     window.addEventListener('hashchange', handleHashChange);
     return () => window.removeEventListener('hashchange', handleHashChange);
   }, []);
+
+  useEffect(() => {
+    const metadata = pageMetadata[currentView] ?? pageMetadata.home;
+    document.title = metadata.title;
+    document.querySelector('meta[name="description"]')?.setAttribute('content', metadata.description);
+    document.querySelector('meta[property="og:title"]')?.setAttribute('content', metadata.title);
+    document.querySelector('meta[property="og:description"]')?.setAttribute('content', metadata.description);
+    document.querySelector('meta[name="twitter:title"]')?.setAttribute('content', metadata.title);
+    document.querySelector('meta[name="twitter:description"]')?.setAttribute('content', metadata.description);
+  }, [currentView]);
 
   const handleNavigate = (view: string) => {
     setCurrentView(view);
@@ -61,40 +95,75 @@ export default function App() {
 
       {/* Main View Router with Centered Editorial Layout */}
       <main className="flex-1">
-        {currentView === 'home' && (
-          <HomeView
-            onNavigate={handleNavigate}
-            onSelectProduct={setSelectedProduct}
-            onOpenWhatsApp={handleOpenWhatsApp}
-          />
-        )}
+        <Suspense
+          fallback={
+            <div
+              className="max-w-4xl mx-auto px-8 sm:px-10 py-10 sm:py-16 space-y-12"
+              role="status"
+              aria-label="Memuat halaman"
+              aria-busy="true"
+            >
+              <div aria-hidden="true" className="animate-pulse space-y-8">
+                <div className="space-y-3 border-b border-[#263A3A]/10 pb-8">
+                  <div className="h-9 w-3/4 max-w-md rounded-lg bg-[#263A3A]/10" />
+                  <div className="h-4 w-full max-w-xl rounded bg-[#263A3A]/8" />
+                  <div className="h-4 w-2/3 max-w-lg rounded bg-[#263A3A]/8" />
+                </div>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                  {[0, 1, 2, 3].map((item) => (
+                    <div
+                      key={item}
+                      className="overflow-hidden rounded-xl border border-[#263A3A]/8 bg-white"
+                    >
+                      <div className="aspect-4/3 bg-[#263A3A]/8" />
+                      <div className="space-y-3 p-5">
+                        <div className="h-3 w-1/3 rounded bg-[#263A3A]/8" />
+                        <div className="h-5 w-2/3 rounded bg-[#263A3A]/10" />
+                        <div className="h-3 w-full rounded bg-[#263A3A]/8" />
+                        <div className="h-3 w-4/5 rounded bg-[#263A3A]/8" />
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          }
+        >
+          {currentView === 'home' && (
+            <HomeView
+              onNavigate={handleNavigate}
+              onSelectProduct={setSelectedProduct}
+              onOpenWhatsApp={handleOpenWhatsApp}
+            />
+          )}
 
-        {currentView === 'menu' && (
-          <MenuView
-            onSelectProduct={setSelectedProduct}
-            onOpenWhatsApp={handleOpenWhatsApp}
-          />
-        )}
+          {currentView === 'menu' && (
+            <MenuView
+              onSelectProduct={setSelectedProduct}
+              onOpenWhatsApp={handleOpenWhatsApp}
+            />
+          )}
 
-        {currentView === 'promotions' && (
-          <PromotionsView
-            onNavigate={handleNavigate}
-            onOpenWhatsApp={handleOpenWhatsApp}
-          />
-        )}
+          {currentView === 'promotions' && (
+            <PromotionsView
+              onNavigate={handleNavigate}
+              onOpenWhatsApp={handleOpenWhatsApp}
+            />
+          )}
 
-        {currentView === 'about' && (
-          <AboutView
-            onNavigate={handleNavigate}
-            onOpenWhatsApp={handleOpenWhatsApp}
-          />
-        )}
+          {currentView === 'about' && (
+            <AboutView
+              onNavigate={handleNavigate}
+              onOpenWhatsApp={handleOpenWhatsApp}
+            />
+          )}
 
-        {currentView === 'branches' && (
-          <BranchesView
-            onOpenWhatsApp={handleOpenWhatsApp}
-          />
-        )}
+          {currentView === 'branches' && (
+            <BranchesView
+              onOpenWhatsApp={handleOpenWhatsApp}
+            />
+          )}
+        </Suspense>
       </main>
 
       {/* Minimalist Footer */}

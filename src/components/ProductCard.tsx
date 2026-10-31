@@ -22,7 +22,8 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, onSelect }) =
             <img
               src={product.image}
               alt={product.name}
-              referrerPolicy="no-referrer"
+              loading="lazy"
+              decoding="async"
               onError={() => setImageError(true)}
               className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
             />

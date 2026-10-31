@@ -48,7 +48,8 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({ product,
               <img
                 src={product.image}
                 alt={product.name}
-                referrerPolicy="no-referrer"
+                loading="lazy"
+                decoding="async"
                 onError={() => setImgError(true)}
                 className="w-full h-full object-cover"
               />

@@ -130,6 +130,7 @@ export const WhatsAppModal: React.FC<WhatsAppModalProps> = ({
             type="text"
             value={customNote}
             onChange={(e) => setCustomNote(e.target.value)}
+            maxLength={500}
             placeholder="Tuliskan catatan singkat..."
             className="w-full text-xs px-3.5 py-2.5 rounded-xl border border-[#263A3A]/15 text-[#263A3A] placeholder:text-[#263A3A]/40 focus:outline-none focus:border-[#1F9998]"
           />

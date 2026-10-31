@@ -2,6 +2,7 @@ import React from 'react';
 import { ArrowRight, ArrowUpRight, Star } from 'lucide-react';
 import { BUSINESS_INFO, MENU_ITEMS, PROMOTIONS, MenuItem } from '../data/deeAksaraData';
 import { ProductCard } from '../components/ProductCard';
+import heroImage from '../assets/images/hero_dee_aksara_cafe_1793449600635.webp';
 
 interface HomeViewProps {
   onNavigate: (view: string) => void;
@@ -55,9 +56,9 @@ export const HomeView: React.FC<HomeViewProps> = ({
         {/* Serene Framed Photograph */}
         <div className="relative rounded-2xl overflow-hidden border border-[#263A3A]/10 bg-[#EAE8E1] aspect-16/9 sm:aspect-21/10 shadow-xs">
           <img
-            src="/src/assets/images/hero_dee_aksara_cafe_1793449600635.jpg"
+            src={heroImage}
             alt="Interior kafe Dee Aksara yang tenang dan hangat di Surabaya"
-            referrerPolicy="no-referrer"
+            fetchPriority="high"
             className="w-full h-full object-cover"
           />
           <div className="absolute bottom-3 right-3 bg-white/90 backdrop-blur-md px-3 py-1.5 rounded-md text-[11px] text-[#263A3A]/80 border border-black/5 flex items-center gap-2">

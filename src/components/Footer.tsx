@@ -18,8 +18,10 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenWhatsApp }) =>
           <div className="sm:col-span-5 space-y-3">
             <div className="flex items-center gap-3">
               <img
-                src="/assets/aistudio/image_4f195820.png"
+                src="/assets/aistudio/image_4f195820.webp"
                 alt="Logo Dee Aksara"
+                width="36"
+                height="36"
                 className="w-9 h-9 rounded-md object-contain"
               />
               <span className="font-heading font-semibold text-base text-[#263A3A] tracking-tight">

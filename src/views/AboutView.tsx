@@ -1,6 +1,10 @@
 import React from 'react';
 import { ArrowUpRight } from 'lucide-react';
 import { BUSINESS_INFO } from '../data/deeAksaraData';
+import heroImage from '../assets/images/hero_dee_aksara_cafe_1793449600635.webp';
+import nasiAyamImage from '../assets/images/food_nasi_ayam_bawang_1793449600900.webp';
+import mieKatsuImage from '../assets/images/food_mie_baper_katsu_1793449602443.webp';
+import kopiSusuImage from '../assets/images/beverage_kopi_susu_matcha_1793449602583.webp';
 
 interface AboutViewProps {
   onNavigate: (view: string) => void;
@@ -25,9 +29,10 @@ export const AboutView: React.FC<AboutViewProps> = ({ onNavigate, onOpenWhatsApp
       <div className="space-y-8">
         <div className="rounded-2xl overflow-hidden border border-[#263A3A]/10 aspect-16/9 bg-[#EAE8E1]">
           <img
-            src="/src/assets/images/hero_dee_aksara_cafe_1793449600635.jpg"
+            src={heroImage}
             alt="Interior Dee Aksara Cafe Surabaya"
-            referrerPolicy="no-referrer"
+            loading="lazy"
+            decoding="async"
             className="w-full h-full object-cover"
           />
         </div>
@@ -39,8 +44,10 @@ export const AboutView: React.FC<AboutViewProps> = ({ onNavigate, onOpenWhatsApp
             </div>
             <div className="p-4 rounded-xl bg-white border border-[#263A3A]/8 flex items-center gap-4">
               <img
-                src="/assets/aistudio/image_4f195820.png"
+                src="/assets/aistudio/image_4f195820.webp"
                 alt="Logo Resmi Dee Aksara"
+                width="64"
+                height="64"
                 className="w-16 h-16 rounded-xl object-contain shadow-xs shrink-0"
               />
               <div className="text-xs space-y-0.5">
@@ -103,25 +110,28 @@ export const AboutView: React.FC<AboutViewProps> = ({ onNavigate, onOpenWhatsApp
         <div className="grid grid-cols-3 gap-4">
           <div className="rounded-xl overflow-hidden aspect-square border border-[#263A3A]/10 bg-[#EAE8E1]">
             <img
-              src="/src/assets/images/food_nasi_ayam_bawang_1793449600900.jpg"
+              src={nasiAyamImage}
               alt="Nasi Ayam Bawang"
-              referrerPolicy="no-referrer"
+              loading="lazy"
+              decoding="async"
               className="w-full h-full object-cover"
             />
           </div>
           <div className="rounded-xl overflow-hidden aspect-square border border-[#263A3A]/10 bg-[#EAE8E1]">
             <img
-              src="/src/assets/images/food_mie_baper_katsu_1793449602443.jpg"
+              src={mieKatsuImage}
               alt="Mie Katsu Santuy"
-              referrerPolicy="no-referrer"
+              loading="lazy"
+              decoding="async"
               className="w-full h-full object-cover"
             />
           </div>
           <div className="rounded-xl overflow-hidden aspect-square border border-[#263A3A]/10 bg-[#EAE8E1]">
             <img
-              src="/src/assets/images/beverage_kopi_susu_matcha_1793449602583.jpg"
+              src={kopiSusuImage}
               alt="Kopi Susu & Matcha"
-              referrerPolicy="no-referrer"
+              loading="lazy"
+              decoding="async"
               className="w-full h-full object-cover"
             />
           </div>

@@ -36,8 +36,10 @@ export const Navbar: React.FC<NavbarProps> = ({ currentView, onNavigate, onOpenW
             aria-label="Dee Aksara"
           >
             <img
-              src="/assets/aistudio/image_4f195820.png"
+              src="/assets/aistudio/image_4f195820.webp"
               alt="Dee Aksara Logo"
+              width="40"
+              height="40"
               className="w-10 h-10 rounded-lg object-contain shadow-2xs group-hover:opacity-90 transition-opacity"
             />
             <span className="font-heading font-semibold text-base sm:text-lg tracking-tight text-[#263A3A]">

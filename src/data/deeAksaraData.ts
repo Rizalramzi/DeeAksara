@@ -53,7 +53,8 @@ export const BUSINESS_INFO = {
   phone_number: "0851-5772-4747",
   whatsapp: "6285157724747",
   whatsapp_display: "+62 851-5772-4747",
-  instagram: "@deeaksara.surabaya",
+  instagram: "@deeaksara",
+  instagram_url: "https://www.instagram.com/deeaksara/",
   opening_hours: {
     days: "Senin - Minggu (Setiap Hari)",
     open: "07:00",

@@ -1,5 +1,5 @@
-import React from 'react';
-import { ArrowRight, ArrowUpRight, Star } from 'lucide-react';
+import React, { useState } from 'react';
+import { ArrowRight, ArrowUpRight, Instagram, Star } from 'lucide-react';
 import { BUSINESS_INFO, MENU_ITEMS, PROMOTIONS, MenuItem } from '../data/deeAksaraData';
 import { ProductCard } from '../components/ProductCard';
 import heroImage from '../assets/images/hero_dee_aksara_cafe_1793449600635.webp';
@@ -15,6 +15,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
   onSelectProduct,
   onOpenWhatsApp
 }) => {
+  const [openFaq, setOpenFaq] = useState<number | null>(null);
   const featuredProducts = MENU_ITEMS.filter((product) =>
     ['m-02', 'm-06', 'm-15', 'm-28'].includes(product.id)
   );
@@ -205,6 +206,59 @@ export const HomeView: React.FC<HomeViewProps> = ({
         </div>
       </section>
 
+      {/* 5. PRACTICAL VISIT INFORMATION */}
+      <section className="space-y-6 border-t border-[#263A3A]/10 pt-16">
+        <div className="max-w-xl space-y-2">
+          <h2 className="font-heading font-semibold text-2xl text-[#263A3A]">
+            Informasi Sebelum Berkunjung
+          </h2>
+          <p className="text-sm text-[#263A3A]/70">
+            Hal praktis untuk membantu merencanakan kunjungan ke Dee Aksara.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div className="p-5 rounded-xl bg-white border border-[#263A3A]/8 space-y-1">
+            <h3 className="font-heading font-semibold text-sm text-[#263A3A]">Jam Operasional</h3>
+            <p className="text-xs text-[#263A3A]/70">
+              {BUSINESS_INFO.opening_hours.days}, {BUSINESS_INFO.opening_hours.display}.
+            </p>
+          </div>
+          <div className="p-5 rounded-xl bg-white border border-[#263A3A]/8 space-y-1">
+            <h3 className="font-heading font-semibold text-sm text-[#263A3A]">Fasilitas</h3>
+            <p className="text-xs text-[#263A3A]/70">
+              Wi-Fi, stopkontak, musholla, toilet, dan area parkir tersedia.
+            </p>
+          </div>
+          <div className="p-5 rounded-xl bg-white border border-[#263A3A]/8 space-y-1">
+            <h3 className="font-heading font-semibold text-sm text-[#263A3A]">Dua Lokasi di Surabaya</h3>
+            <p className="text-xs text-[#263A3A]/70">
+              Kunjungi cabang Ketintang atau Pandugo dan lihat petunjuk arah di halaman cabang.
+            </p>
+            <button
+              onClick={() => onNavigate('branches')}
+              className="pt-1 text-xs font-semibold text-[#1F9998] hover:underline inline-flex items-center gap-1"
+            >
+              Lihat alamat & peta
+              <ArrowRight className="w-3.5 h-3.5" />
+            </button>
+          </div>
+        </div>
+
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-5 rounded-xl bg-[#E3EDE9]">
+          <p className="text-xs text-[#263A3A]/80">
+            Ingin menanyakan ketersediaan meja atau reservasi? Hubungi barista kami terlebih dahulu.
+          </p>
+          <button
+            onClick={() => onOpenWhatsApp()}
+            className="shrink-0 text-xs font-semibold text-[#1F9998] hover:underline inline-flex items-center gap-1"
+          >
+            Tanya via WhatsApp
+            <ArrowUpRight className="w-3.5 h-3.5" />
+          </button>
+        </div>
+      </section>
+
       {/* 5. BRANCHES LOCATOR */}
       <section className="space-y-8 border-t border-[#263A3A]/10 pt-16">
         <div className="flex items-end justify-between">
@@ -269,6 +323,79 @@ export const HomeView: React.FC<HomeViewProps> = ({
             </div>
           ))}
         </div>
+      </section>
+
+      {/* 6. FREQUENTLY ASKED QUESTIONS */}
+      <section className="space-y-6 border-t border-[#263A3A]/10 pt-16">
+        <div className="max-w-xl space-y-2">
+          <h2 className="font-heading font-semibold text-2xl text-[#263A3A]">
+            Pertanyaan yang Sering Ditanyakan
+          </h2>
+        </div>
+
+        <div className="divide-y divide-[#263A3A]/10 border-y border-[#263A3A]/10">
+          {[
+            {
+              question: 'Apakah bisa reservasi untuk rombongan?',
+              answer: 'Hubungi barista melalui WhatsApp untuk menanyakan ketersediaan meja dan ketentuan reservasi rombongan.'
+            },
+            {
+              question: 'Apakah tersedia layanan takeaway atau delivery?',
+              answer: 'Pilihan layanan dapat berbeda. Silakan hubungi barista melalui WhatsApp untuk memastikan layanan yang tersedia.'
+            },
+            {
+              question: 'Metode pembayaran apa saja yang diterima?',
+              answer: 'Untuk informasi metode pembayaran terbaru, silakan konfirmasi langsung kepada barista melalui WhatsApp.'
+            },
+            {
+              question: 'Bagaimana cara mengetahui kandungan alergen pada menu?',
+              answer: 'Tanyakan bahan dan kemungkinan alergen kepada barista sebelum memesan agar informasinya dapat dikonfirmasi untuk menu yang dipilih.'
+            }
+          ].map(({ question, answer }, index) => {
+            const isOpen = openFaq === index;
+
+            return (
+              <div key={question} className="py-4">
+                <h3>
+                  <button
+                    type="button"
+                    aria-expanded={isOpen}
+                    aria-controls={`faq-answer-${index}`}
+                    onClick={() => setOpenFaq(isOpen ? null : index)}
+                    className="w-full cursor-pointer font-heading font-semibold text-sm text-[#263A3A] flex items-center justify-between gap-4 text-left"
+                  >
+                    {question}
+                    <span
+                      aria-hidden="true"
+                      className={`text-[#1F9998] transition-transform ${isOpen ? 'rotate-45' : ''}`}
+                    >
+                      +
+                    </span>
+                  </button>
+                </h3>
+                {isOpen && (
+                  <p
+                    id={`faq-answer-${index}`}
+                    className="pt-3 text-xs leading-relaxed text-[#263A3A]/70"
+                  >
+                    {answer}
+                  </p>
+                )}
+              </div>
+            );
+          })}
+        </div>
+
+        <a
+          href={BUSINESS_INFO.instagram_url}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center gap-2 text-xs font-semibold text-[#1F9998] hover:underline"
+        >
+          <Instagram className="w-4 h-4" />
+          Ikuti Dee Aksara di Instagram {BUSINESS_INFO.instagram}
+          <ArrowUpRight className="w-3.5 h-3.5" />
+        </a>
       </section>
 
     </div>

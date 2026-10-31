@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowUpRight, Instagram } from 'lucide-react';
 import { BUSINESS_INFO } from '../data/deeAksaraData';
 
 interface FooterProps {
@@ -66,6 +66,16 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenWhatsApp }) =>
               <button onClick={() => onNavigate('branches')} className="text-left hover:text-[#1F9998] transition-colors">
                 Cabang & Peta
               </button>
+              <a
+                href={BUSINESS_INFO.instagram_url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-left hover:text-[#1F9998] transition-colors inline-flex items-center gap-1"
+              >
+                <Instagram className="w-3 h-3" />
+                Instagram {BUSINESS_INFO.instagram}
+                <ArrowUpRight className="w-3 h-3" />
+              </a>
               <button 
                 onClick={() => onOpenWhatsApp()} 
                 className="text-left text-[#1F9998] font-medium hover:underline inline-flex items-center gap-1 pt-1"

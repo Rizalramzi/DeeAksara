@@ -27,7 +27,7 @@ export const WhatsAppModal: React.FC<WhatsAppModalProps> = ({
     let purposeText = "Mau tanya ketersediaan meja & colokan untuk nugas/bekerja";
     if (inquiryType === 'menu') purposeText = "Mau tanya rekomendasi menu & harga untuk hari ini";
     if (inquiryType === 'promo') purposeText = "Mau tanya info promo yang sedang aktif di Dee Aksara";
-    if (inquiryType === 'acara') purposeText = "Mau tanya info reservasi tempat untuk kumpul/meeting";
+    if (inquiryType === 'acara') purposeText = "Mau tanya info reservasi tempat untuk berkumpul atau rapat";
 
     let message = `Halo Dee Aksara (${branchData.name})!\nSaya melihat info dari website resmi.\n${purposeText}.`;
     if (customNote.trim()) {

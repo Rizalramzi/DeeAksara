@@ -31,7 +31,7 @@ export const PromotionsView: React.FC<PromotionsViewProps> = ({
           Promo Aktif Dee Aksara
         </h1>
         <p className="text-xs sm:text-sm text-[#263A3A]/70 max-w-xl">
-          Penawaran spesial untuk santap di tempat (Dine-in) di cabang Ketintang dan Pandugo Surabaya. Cukup sebutkan promo ini saat memesan di kasir.
+          Penawaran spesial untuk makan di tempat di cabang Ketintang dan Pandugo, Surabaya. Cukup sebutkan promo ini saat memesan di kasir.
         </p>
       </div>
 

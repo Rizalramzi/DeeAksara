@@ -13,6 +13,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentView, onNavigate, onOpenW
   const navLinks = [
     { id: 'home', label: 'Beranda' },
     { id: 'menu', label: 'Menu' },
+    { id: 'gallery', label: 'Galeri' },
     { id: 'promotions', label: 'Promo' },
     { id: 'about', label: 'Cerita' },
     { id: 'branches', label: 'Cabang' },
@@ -132,7 +133,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentView, onNavigate, onOpenW
               }}
               className="text-[#1F9998] font-medium flex items-center gap-1"
             >
-              <span>Chat WhatsApp</span>
+              <span>Hubungi melalui WhatsApp</span>
               <ArrowUpRight className="w-3 h-3" />
             </button>
           </div>

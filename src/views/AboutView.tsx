@@ -1,7 +1,7 @@
 import React from 'react';
 import { ArrowUpRight } from 'lucide-react';
 import { BUSINESS_INFO } from '../data/deeAksaraData';
-import heroImage from '../assets/images/hero_dee_aksara_cafe_1793449600635.webp';
+import heroImage from '../assets/images/hero_dee_aksara_moments.jpg';
 import nasiAyamImage from '../assets/images/food_nasi_ayam_bawang_1793449600900.webp';
 import mieKatsuImage from '../assets/images/food_mie_baper_katsu_1793449602443.webp';
 import kopiSusuImage from '../assets/images/beverage_kopi_susu_matcha_1793449602583.webp';
@@ -25,12 +25,12 @@ export const AboutView: React.FC<AboutViewProps> = ({ onNavigate, onOpenWhatsApp
         </p>
       </div>
 
-      {/* 2. Photo & Narrative Spread */}
+      {/* 2. Foto dan cerita */}
       <div className="space-y-8">
         <div className="rounded-2xl overflow-hidden border border-[#263A3A]/10 aspect-16/9 bg-[#EAE8E1]">
           <img
             src={heroImage}
-            alt="Interior Dee Aksara Cafe Surabaya"
+            alt="Pengunjung Dee Aksara menikmati minuman bersama"
             loading="lazy"
             decoding="async"
             className="w-full h-full object-cover"
@@ -63,13 +63,13 @@ export const AboutView: React.FC<AboutViewProps> = ({ onNavigate, onOpenWhatsApp
               Kata <strong>&quot;Aksara&quot;</strong> melambangkan huruf dan rangkaian kata. Di Dee Aksara, kami percaya bahwa setiap orang yang duduk di sudut meja kami sedang menuliskan bab penting dalam hidupnya—mulai dari skripsi mahasiswa, rencana bisnis perintis, hingga obrolan santai mempererat persahabatan.
             </p>
             <p>
-              Dengan palet warna <strong>Ocean Teal (#1F9998)</strong> yang menghadirkan fokus serta <strong>Warm Cream (#F5F3ED)</strong> yang memberikan kenyamanan layaknya di rumah sendiri, Dee Aksara dirancang untuk menemani setiap detak proses Anda.
+              Dengan palet warna <strong>hijau kebiruan (#1F9998)</strong> yang menghadirkan fokus serta <strong>krem hangat (#F5F3ED)</strong> yang memberikan kenyamanan layaknya di rumah sendiri, Dee Aksara dirancang untuk menemani setiap langkah Anda.
             </p>
           </div>
         </div>
       </div>
 
-      {/* 3. Facilities Minimalist List */}
+      {/* 3. Daftar fasilitas */}
       <div className="space-y-6 border-t border-[#263A3A]/10 pt-12">
         <span className="text-[11px] font-semibold uppercase tracking-widest text-[#1F9998] font-heading block">
           Fasilitas Ruang
@@ -92,7 +92,7 @@ export const AboutView: React.FC<AboutViewProps> = ({ onNavigate, onOpenWhatsApp
         </div>
       </div>
 
-      {/* 4. Minimalist Photography Grid */}
+      {/* 4. Galeri sajian */}
       <div className="space-y-6 border-t border-[#263A3A]/10 pt-12">
         <div className="flex items-end justify-between">
           <h2 className="font-heading font-semibold text-xl text-[#263A3A]">

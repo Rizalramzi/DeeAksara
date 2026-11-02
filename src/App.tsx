@@ -16,6 +16,24 @@ const MenuView = lazy(() => import('./views/MenuView').then(({ MenuView }) => ({
 const PromotionsView = lazy(() => import('./views/PromotionsView').then(({ PromotionsView }) => ({ default: PromotionsView })));
 const AboutView = lazy(() => import('./views/AboutView').then(({ AboutView }) => ({ default: AboutView })));
 const BranchesView = lazy(() => import('./views/BranchesView').then(({ BranchesView }) => ({ default: BranchesView })));
+const GalleryView = lazy(() => import('./views/GalleryView').then(({ GalleryView }) => ({ default: GalleryView })));
+
+const viewPaths: Record<string, string> = {
+  home: '/',
+  menu: '/menu',
+  promotions: '/promo',
+  about: '/cerita',
+  branches: '/cabang',
+  gallery: '/galeri',
+};
+const pathViews: Record<string, string> = {
+  '/': 'home',
+  '/menu': 'menu',
+  '/promo': 'promotions',
+  '/cerita': 'about',
+  '/cabang': 'branches',
+  '/galeri': 'gallery',
+};
 
 const pageMetadata: Record<string, { title: string; description: string }> = {
   home: {
@@ -28,7 +46,7 @@ const pageMetadata: Record<string, { title: string; description: string }> = {
   },
   promotions: {
     title: 'Promo Dee Aksara | Penawaran Kafe di Surabaya',
-    description: 'Lihat promo dan penawaran terbaru Dee Aksara Cafe untuk cabang Ketintang dan Pandugo, Surabaya.'
+    description: 'Lihat promo dan penawaran terbaru Kafe Dee Aksara untuk cabang Ketintang dan Pandugo, Surabaya.'
   },
   about: {
     title: 'Cerita Dee Aksara | Kafe untuk Belajar dan Bekerja',
@@ -37,6 +55,10 @@ const pageMetadata: Record<string, { title: string; description: string }> = {
   branches: {
     title: 'Lokasi Dee Aksara | Ketintang dan Pandugo, Surabaya',
     description: 'Temukan alamat, jam buka, dan petunjuk arah ke cabang Dee Aksara Ketintang dan Pandugo di Surabaya.'
+  },
+  gallery: {
+    title: 'Galeri Dee Aksara | Suasana dan Sajian Kafe',
+    description: 'Lihat suasana kafe dan pilihan sajian Dee Aksara di Ketintang dan Pandugo, Surabaya.'
   }
 };
 
@@ -46,20 +68,26 @@ export default function App() {
   const [isWhatsAppOpen, setIsWhatsAppOpen] = useState(false);
   const [whatsAppBranch, setWhatsAppBranch] = useState<string | undefined>(undefined);
 
-  // Sync with URL Hash for seamless back/forward navigation
+  // Keep the selected page in sync with browser navigation.
   useEffect(() => {
-    const handleHashChange = () => {
-      const hash = window.location.hash.replace('#', '').toLowerCase();
-      if (['home', 'menu', 'promotions', 'about', 'branches'].includes(hash)) {
-        setCurrentView(hash);
-      } else if (!hash) {
-        setCurrentView('home');
+    const syncLocation = () => {
+      const legacyHash = window.location.hash.slice(1).toLowerCase();
+      const legacyView = viewPaths[legacyHash] ? legacyHash : undefined;
+      const pathname = window.location.pathname.toLowerCase().replace(/\/+$/, '') || '/';
+      const view = legacyView ?? pathViews[pathname];
+
+      if (legacyView) {
+        window.history.replaceState(null, '', viewPaths[legacyView]);
+      } else if (!view) {
+        window.history.replaceState(null, '', '/');
       }
+
+      setCurrentView(view ?? 'home');
     };
 
-    handleHashChange();
-    window.addEventListener('hashchange', handleHashChange);
-    return () => window.removeEventListener('hashchange', handleHashChange);
+    syncLocation();
+    window.addEventListener('popstate', syncLocation);
+    return () => window.removeEventListener('popstate', syncLocation);
   }, []);
 
   useEffect(() => {
@@ -73,8 +101,11 @@ export default function App() {
   }, [currentView]);
 
   const handleNavigate = (view: string) => {
-    setCurrentView(view);
-    window.location.hash = view === 'home' ? '' : view;
+    const path = viewPaths[view] ?? '/';
+    setCurrentView(pathViews[path]);
+    if (window.location.pathname !== path) {
+      window.history.pushState(null, '', path);
+    }
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
@@ -163,6 +194,8 @@ export default function App() {
               onOpenWhatsApp={handleOpenWhatsApp}
             />
           )}
+
+          {currentView === 'gallery' && <GalleryView />}
         </Suspense>
       </main>
 

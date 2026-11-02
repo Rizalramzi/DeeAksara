@@ -18,13 +18,13 @@ export const MenuView: React.FC<MenuViewProps> = ({
   onSelectProduct,
   onOpenWhatsApp
 }) => {
-  const [selectedCategory, setSelectedCategory] = useState<MenuCategoryType>('All');
+  const [selectedCategory, setSelectedCategory] = useState<MenuCategoryType>('Semua');
   const [searchQuery, setSearchQuery] = useState('');
   const [viewMode, setViewMode] = useState<'grid' | 'list'>('grid');
 
   const filteredItems = useMemo(() => {
     return MENU_ITEMS.filter((item) => {
-      const matchCategory = selectedCategory === 'All' || item.category === selectedCategory;
+      const matchCategory = selectedCategory === 'Semua' || item.category === selectedCategory;
       const matchQuery = 
         item.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
         (item.description?.toLowerCase().includes(searchQuery.toLowerCase()) ?? false) ||
@@ -37,7 +37,7 @@ export const MenuView: React.FC<MenuViewProps> = ({
   return (
     <div className="max-w-4xl mx-auto px-8 sm:px-10 py-10 sm:py-16 space-y-12">
       
-      {/* 1. Header (Minimalist & Pure Display) */}
+      {/* 1. Judul dan pengantar */}
       <div className="space-y-3 border-b border-[#263A3A]/10 pb-8">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div>
@@ -49,7 +49,7 @@ export const MenuView: React.FC<MenuViewProps> = ({
             </p>
           </div>
 
-          {/* Toggle between Grid & List View */}
+          {/* Pilihan tampilan kartu atau daftar */}
           <div className="flex items-center gap-1 p-1 rounded-lg border border-[#263A3A]/15 bg-white self-start sm:self-auto shrink-0">
             <button
               onClick={() => setViewMode('grid')}
@@ -109,7 +109,7 @@ export const MenuView: React.FC<MenuViewProps> = ({
                   isSelected ? 'text-[#1F9998] font-semibold' : 'text-[#263A3A]/60 hover:text-[#263A3A]'
                 }`}
               >
-                <span>{cat === 'All' ? 'Semua Sajian' : cat}</span>
+                <span>{cat === 'Semua' ? 'Semua Sajian' : cat}</span>
                 {isSelected && (
                   <span className="absolute bottom-0 left-0 right-0 h-[2px] bg-[#1F9998]" />
                 )}
@@ -123,7 +123,7 @@ export const MenuView: React.FC<MenuViewProps> = ({
       {/* 3. Products Representation (Display Only with Modal Detail Trigger) */}
       {filteredItems.length > 0 ? (
         viewMode === 'grid' ? (
-          /* Grid View with max 2 rows clamp */
+          /* Tampilan kartu */
           <div className="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4">
             {filteredItems.map((product) => (
               <ProductCard
@@ -134,7 +134,7 @@ export const MenuView: React.FC<MenuViewProps> = ({
             ))}
           </div>
         ) : (
-          /* Classic Editorial List View with max 2 rows clamp and click to open modal */
+          /* Tampilan daftar dengan pilihan untuk membuka deskripsi */
           <div className="space-y-6 divide-y divide-[#263A3A]/8 bg-white p-6 sm:p-8 rounded-2xl border border-[#263A3A]/8">
             {filteredItems.map((product) => (
               <div
@@ -178,7 +178,7 @@ export const MenuView: React.FC<MenuViewProps> = ({
           </p>
           <button
             onClick={() => {
-              setSelectedCategory('All');
+              setSelectedCategory('Semua');
               setSearchQuery('');
             }}
             className="text-xs font-semibold text-[#1F9998] hover:underline"
@@ -188,7 +188,7 @@ export const MenuView: React.FC<MenuViewProps> = ({
         </div>
       )}
 
-      {/* 4. Minimalist WhatsApp assistance */}
+      {/* 4. Bantuan melalui WhatsApp */}
       <div className="pt-8 border-t border-[#263A3A]/10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-[#263A3A]/70">
         <div>
           <span className="font-semibold text-[#263A3A] block">Ingin tanya menu hari ini atau pesanan rombongan?</span>

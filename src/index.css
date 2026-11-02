@@ -39,6 +39,10 @@
   font-family: 'Inter', sans-serif;
 }
 
+.gallery-image {
+  filter: saturate(0.82) sepia(0.1) contrast(0.96);
+}
+
 /* Custom subtle scrollbar */
 ::-webkit-scrollbar {
   width: 6px;

@@ -29,7 +29,7 @@ export const BranchesView: React.FC<BranchesViewProps> = ({ onOpenWhatsApp }) =>
         </p>
       </div>
 
-      {/* 2. Branch Cards */}
+      {/* 2. Kartu cabang */}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
         {BUSINESS_INFO.branches.map((branch) => {
           const isCopied = copiedId === branch.id;
@@ -108,7 +108,7 @@ export const BranchesView: React.FC<BranchesViewProps> = ({ onOpenWhatsApp }) =>
                     onClick={() => onOpenWhatsApp(branch.id === 'ketintang' ? 'Ketintang' : 'Pandugo')}
                     className="text-xs text-[#263A3A]/70 hover:text-[#263A3A] font-medium"
                   >
-                    Chat
+                    Hubungi
                   </button>
                 </div>
               </div>
@@ -117,7 +117,7 @@ export const BranchesView: React.FC<BranchesViewProps> = ({ onOpenWhatsApp }) =>
         })}
       </div>
 
-      {/* 3. Interactive Embedded Google Maps Preview */}
+      {/* 3. Pratinjau peta lokasi */}
       <div className="space-y-4">
         <div className="flex items-center justify-between">
           <span className="text-xs font-medium text-[#263A3A]">

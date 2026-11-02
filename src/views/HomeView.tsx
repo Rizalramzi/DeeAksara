@@ -2,7 +2,11 @@ import React, { useState } from 'react';
 import { ArrowRight, ArrowUpRight, Instagram, Star } from 'lucide-react';
 import { BUSINESS_INFO, MENU_ITEMS, PROMOTIONS, MenuItem } from '../data/deeAksaraData';
 import { ProductCard } from '../components/ProductCard';
-import heroImage from '../assets/images/hero_dee_aksara_cafe_1793449600635.webp';
+import heroImage from '../assets/images/hero_dee_aksara_moments.jpg';
+import outdoorImage from '../assets/images/gallery_dee_aksara_outdoor.webp';
+import interiorImage from '../assets/images/gallery_dee_aksara_interior.webp';
+import diningImage from '../assets/images/gallery_dee_aksara_dining.webp';
+import barImage from '../assets/images/gallery_dee_aksara_bar.webp';
 
 interface HomeViewProps {
   onNavigate: (view: string) => void;
@@ -24,17 +28,20 @@ export const HomeView: React.FC<HomeViewProps> = ({
   return (
     <div className="max-w-4xl mx-auto px-8 sm:px-10 py-10 sm:py-16 space-y-24">
       
-      {/* 1. HERO SECTION (Editorial, Minimalist & Centered Elegance) */}
+      {/* 1. BAGIAN UTAMA */}
       <section className="space-y-10">
         
-        {/* Editorial Kicker & Heading */}
+        {/* Judul dan pengantar */}
         <div className="space-y-4 max-w-2xl">
+          <span className="inline-flex items-center rounded-full border border-[#1F9998]/20 bg-[#E3EDE9] px-3 py-1 text-[11px] font-semibold tracking-wide text-[#167271]">
+            #SpotProduktif
+          </span>
           <h1 className="font-heading font-semibold text-3xl sm:text-5xl text-[#263A3A] tracking-tight leading-[1.15] text-balance">
-            Your cozy space to study, work, and enjoy every moment.
+            Ruang nyaman untuk belajar, bekerja, dan menikmati setiap momen.
           </h1>
 
           <p className="text-sm sm:text-base text-[#263A3A]/75 leading-relaxed font-body">
-            Tempat di mana setiap tegukan punya cerita. Racikan kopiterbaik,suasana hangat, dan momen yang tak terlupakan menunggumu disini.
+            Tempat di mana setiap tegukan punya cerita. Racikan kopi terbaik, suasana hangat, dan momen yang tak terlupakan menunggumu di sini.
           </p>
 
           <div className="pt-2 flex flex-wrap items-center gap-4 text-xs font-medium">
@@ -56,11 +63,11 @@ export const HomeView: React.FC<HomeViewProps> = ({
           </div>
         </div>
 
-        {/* Serene Framed Photograph */}
+        {/* Foto suasana */}
         <div className="relative rounded-2xl overflow-hidden border border-[#263A3A]/10 bg-[#EAE8E1] aspect-16/9 sm:aspect-21/10 shadow-xs">
           <img
             src={heroImage}
-            alt="Interior kafe Dee Aksara yang tenang dan hangat di Surabaya"
+            alt="Pengunjung Dee Aksara menikmati minuman bersama"
             fetchPriority="high"
             className="w-full h-full object-cover"
           />
@@ -72,7 +79,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
           </div>
         </div>
 
-        {/* Quiet Minimalist Proof Strip */}
+        {/* Ringkasan informasi */}
         <div className="grid grid-cols-3 divide-x divide-[#263A3A]/10 py-6 border-y border-[#263A3A]/10 text-center">
           <div className="px-2">
             <div className="font-heading font-semibold text-lg sm:text-xl text-[#263A3A]">4.9 ★</div>
@@ -90,7 +97,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
 
       </section>
 
-      {/* 2. REFINED PROMO NOTE */}
+      {/* 2. SOROTAN PROMO */}
       {activePromo && (
         <section className="p-6 sm:p-8 rounded-2xl bg-white border border-[#263A3A]/8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
           <div className="space-y-1.5 max-w-xl">
@@ -120,7 +127,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
         </section>
       )}
 
-      {/* 3. FEATURED MENU PREVIEW (Display Only) */}
+      {/* 3. PRATINJAU MENU UNGGULAN */}
       <section className="space-y-8">
         <div className="flex items-end justify-between border-b border-[#263A3A]/10 pb-4">
           <div>
@@ -137,7 +144,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
           </button>
         </div>
 
-        {/* Featured menu grid */}
+        {/* Daftar menu unggulan */}
         <div className="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4">
           {featuredProducts.map((product) => (
             <ProductCard
@@ -159,7 +166,53 @@ export const HomeView: React.FC<HomeViewProps> = ({
         </div>
       </section>
 
-      {/* 4. PHILOSOPHY & CONVENIENCE */}
+      {/* 4. PRATINJAU GALERI */}
+      <section className="space-y-6 border-t border-[#263A3A]/10 pt-16">
+        <div className="flex items-end justify-between gap-4">
+          <div className="space-y-1">
+            <h2 className="font-heading font-semibold text-2xl text-[#263A3A]">
+              Sepintas Dee Aksara
+            </h2>
+            <p className="text-xs text-[#263A3A]/70">
+              Suasana nyaman dan sajian untuk menemani harimu.
+            </p>
+          </div>
+          <button
+            onClick={() => onNavigate('gallery')}
+            className="shrink-0 text-xs font-medium text-[#1F9998] hover:underline flex items-center gap-1"
+          >
+            <span>Lihat Galeri</span>
+            <ArrowRight className="w-3.5 h-3.5" />
+          </button>
+        </div>
+
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          {[
+            { src: outdoorImage, alt: 'Area luar Dee Aksara' },
+            { src: barImage, alt: 'Area bar Dee Aksara' },
+            { src: diningImage, alt: 'Area dining Dee Aksara' },
+            { src: heroImage, alt: 'Suasana interior Dee Aksara' },
+          ].map((image) => (
+            <button
+              key={image.src}
+              type="button"
+              onClick={() => onNavigate('gallery')}
+              className="overflow-hidden rounded-xl border border-[#263A3A]/10 bg-[#EAE8E1] aspect-square"
+              aria-label={`Lihat galeri: ${image.alt}`}
+            >
+              <img
+                src={image.src}
+                alt={image.alt}
+                loading="lazy"
+                decoding="async"
+                className="gallery-image w-full h-full object-cover transition-transform duration-300 hover:scale-105"
+              />
+            </button>
+          ))}
+        </div>
+      </section>
+
+      {/* 5. PHILOSOPHY & CONVENIENCE */}
       <section className="space-y-8 border-t border-[#263A3A]/10 pt-16">
         <div className="max-w-xl space-y-2">
           <h2 className="font-heading font-semibold text-2xl text-[#263A3A]">
@@ -173,7 +226,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
               01. Stopkontak & Wi-Fi Berkecepatan Tinggi
             </div>
             <p>
-              Setiap meja dilengkapi akses colokan listrik yang mudah dijangkau. Jaringan internet stabil siap mendukung video conference, upload file besar, dan pengerjaan tugas kuliah.
+              Setiap meja dilengkapi colokan listrik yang mudah dijangkau. Jaringan internet stabil siap mendukung konferensi video, pengunggahan berkas besar, dan pengerjaan tugas kuliah.
             </p>
           </div>
 
@@ -188,10 +241,10 @@ export const HomeView: React.FC<HomeViewProps> = ({
 
           <div className="space-y-1.5 pb-4 border-b border-[#263A3A]/8">
             <div className="font-heading font-semibold text-sm text-[#263A3A]">
-              03. Area Indoor Sejuk & Semi-Outdoor Asri
+              03. Ruang Dalam Sejuk & Area Luar Asri
             </div>
             <p>
-              Pilihan ruang ber-AC yang nyaman serta area semi-outdoor dengan tanaman hijau alami untuk sirkulasi udara segar saat rehat diskusi santai.
+              Pilihan ruang ber-AC yang nyaman serta area luar dengan tanaman hijau alami untuk sirkulasi udara segar saat beristirahat dan berdiskusi santai.
             </p>
           </div>
 
@@ -206,7 +259,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
         </div>
       </section>
 
-      {/* 5. PRACTICAL VISIT INFORMATION */}
+      {/* 6. PRACTICAL VISIT INFORMATION */}
       <section className="space-y-6 border-t border-[#263A3A]/10 pt-16">
         <div className="max-w-xl space-y-2">
           <h2 className="font-heading font-semibold text-2xl text-[#263A3A]">
@@ -259,7 +312,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
         </div>
       </section>
 
-      {/* 5. BRANCHES LOCATOR */}
+      {/* 7. BRANCHES LOCATOR */}
       <section className="space-y-8 border-t border-[#263A3A]/10 pt-16">
         <div className="flex items-end justify-between">
           <div>
@@ -325,7 +378,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
         </div>
       </section>
 
-      {/* 6. FREQUENTLY ASKED QUESTIONS */}
+      {/* 8. FREQUENTLY ASKED QUESTIONS */}
       <section className="space-y-6 border-t border-[#263A3A]/10 pt-16">
         <div className="max-w-xl space-y-2">
           <h2 className="font-heading font-semibold text-2xl text-[#263A3A]">

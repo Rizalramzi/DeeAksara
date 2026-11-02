@@ -14,7 +14,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenWhatsApp }) =>
         
         <div className="grid grid-cols-1 sm:grid-cols-12 gap-8 items-start">
           
-          {/* Brand & Tagline */}
+          {/* Identitas dan slogan */}
           <div className="sm:col-span-5 space-y-3">
             <div className="flex items-center gap-3">
               <img
@@ -36,7 +36,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenWhatsApp }) =>
             </div>
           </div>
 
-          {/* Branches */}
+          {/* Cabang */}
           <div className="sm:col-span-4 space-y-2 text-xs">
             <span className="font-heading font-semibold text-[#263A3A] uppercase tracking-wider text-[11px] block">
               Lokasi Cabang
@@ -51,7 +51,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenWhatsApp }) =>
             </div>
           </div>
 
-          {/* Links & WA */}
+          {/* Tautan dan WhatsApp */}
           <div className="sm:col-span-3 space-y-2 text-xs">
             <span className="font-heading font-semibold text-[#263A3A] uppercase tracking-wider text-[11px] block">
               Navigasi
@@ -59,6 +59,9 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenWhatsApp }) =>
             <div className="flex flex-col space-y-1.5 text-[#263A3A]/70">
               <button onClick={() => onNavigate('menu')} className="text-left hover:text-[#1F9998] transition-colors">
                 Menu Digital
+              </button>
+              <button onClick={() => onNavigate('gallery')} className="text-left hover:text-[#1F9998] transition-colors">
+                Galeri
               </button>
               <button onClick={() => onNavigate('promotions')} className="text-left hover:text-[#1F9998] transition-colors">
                 Promo Aktif
@@ -88,10 +91,10 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenWhatsApp }) =>
 
         </div>
 
-        {/* Minimalist Copyright */}
+        {/* Hak cipta */}
         <div className="pt-8 border-t border-[#263A3A]/8 flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] text-[#263A3A]/50">
           <p>© {new Date().getFullYear()} Dee Aksara. Hak cipta dilindungi.</p>
-          <p>Website Promosi & Menu Digital Resmi</p>
+          <p>Situs web promosi dan menu digital resmi</p>
         </div>
 
       </div>

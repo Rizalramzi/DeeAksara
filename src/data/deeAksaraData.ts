@@ -47,7 +47,7 @@ export interface Promotion {
 
 export const BUSINESS_INFO = {
   name: "Dee Aksara",
-  tagline: "Your Cozy Space to Study, Work, and Enjoy Every Moment",
+  tagline: "Ruang Nyaman untuk Belajar, Bekerja, dan Menikmati Setiap Momen",
   city: "Surabaya",
   province: "Jawa Timur, Indonesia",
   phone_number: "0851-5772-4747",
@@ -62,12 +62,12 @@ export const BUSINESS_INFO = {
     display: "07:00 - 22:00 WIB"
   },
   facilities: [
-    { title: "High-Speed Wi-Fi", desc: "Koneksi internet kencang dan stabil untuk zoom call, tugas kuliah, dan meeting kerja.", icon: "Wifi" },
-    { title: "Power Outlets Melimpah", desc: "Stopkontak di hampir setiap meja, siap menemani laptop & gadget Anda tanpa takut kehabisan daya.", icon: "Zap" },
-    { title: "Indoor AC Nyaman", desc: "Area indoor sejuk, tenang, bebas asap rokok, cocok untuk deep work dan fokus belajar.", icon: "Wind" },
-    { title: "Outdoor Seating Asri", desc: "Area semi-outdoor yang teduh dengan sirkulasi udara alami dan tanaman hijau untuk ngobrol santai.", icon: "Trees" },
-    { title: "Student-Friendly", desc: "Harga bersahabat di kantong mahasiswa, suasana ramah kelompok tugas, dan meja luas.", icon: "GraduationCap" },
-    { title: "Work & Meeting Space", desc: "Tempat favorit freelancer dan pekerja jarak jauh (WFA) di kawasan Surabaya Selatan & Timur.", icon: "Laptop" },
+    { title: "Wi-Fi Berkecepatan Tinggi", desc: "Koneksi internet kencang dan stabil untuk panggilan video, tugas kuliah, dan rapat kerja.", icon: "Wifi" },
+    { title: "Banyak Stopkontak", desc: "Stopkontak tersedia di hampir setiap meja, siap menemani laptop dan gawai Anda tanpa takut kehabisan daya.", icon: "Zap" },
+    { title: "Ruang Dalam Ber-AC", desc: "Area dalam ruangan yang sejuk, tenang, bebas asap rokok, cocok untuk bekerja dengan fokus dan belajar.", icon: "Wind" },
+    { title: "Area Luar yang Asri", desc: "Area luar beratap yang teduh dengan sirkulasi udara alami dan tanaman hijau untuk mengobrol santai.", icon: "Trees" },
+    { title: "Ramah Mahasiswa", desc: "Harga bersahabat untuk mahasiswa, suasana ramah untuk kelompok tugas, dan meja yang luas.", icon: "GraduationCap" },
+    { title: "Ruang Kerja dan Rapat", desc: "Tempat favorit pekerja lepas dan pekerja jarak jauh di kawasan Surabaya Selatan dan Timur.", icon: "Laptop" },
     { title: "Musholla & Fasilitas Bersih", desc: "Musholla nyaman, toilet bersih terawat, serta area parkir yang tertata rapi.", icon: "Sparkles" }
   ],
   branches: [
@@ -99,13 +99,13 @@ export const BUSINESS_INFO = {
       whatsapp_number: "6285157724747",
       google_maps: "https://www.google.com/maps/search/?api=1&query=Dee+Aksara+Pandugo+Surabaya",
       embed_map_query: "Dee Aksara Pandugo Surabaya",
-      highlight: "Cabang kedua bernuansa lega dengan area outdoor & indoor yang sejuk di Rungkut."
+      highlight: "Cabang kedua bernuansa lega dengan area luar dan dalam ruangan yang sejuk di Rungkut."
     }
   ] as Branch[]
 };
 
 export const MENU_CATEGORIES = [
-  "All",
+  "Semua",
   "Makanan",
   "Camilan",
   "Minuman"
@@ -120,7 +120,7 @@ export const MENU_ITEMS: MenuItem[] = [
     category: "Makanan",
     subCategory: "Nasi",
     price: 28000,
-    description: "Ayam katsu dengan saus BBQ, nasi, dan coleslaw salad wortel serta kol dengan mayones.",
+    description: "Ayam katsu dengan saus barbeku, nasi, dan salad kol serta wortel dengan mayones.",
     isAvailable: true
   },
   {
@@ -129,7 +129,7 @@ export const MENU_ITEMS: MenuItem[] = [
     category: "Makanan",
     subCategory: "Nasi",
     price: 25000,
-    description: "Ayam popcorn, nasi, timun, dan topping sambal bawang.",
+    description: "Ayam popcorn, nasi, timun, dan pelengkap sambal bawang.",
     image: nasiAyamImage,
     badge: "Favorit Pelanggan",
     isAvailable: true
@@ -140,7 +140,7 @@ export const MENU_ITEMS: MenuItem[] = [
     category: "Makanan",
     subCategory: "Nasi",
     price: 25000,
-    description: "Ayam popcorn, nasi, timun, dan topping sambal matah.",
+    description: "Ayam popcorn, nasi, timun, dan pelengkap sambal matah.",
     isAvailable: true
   },
   {
@@ -149,7 +149,7 @@ export const MENU_ITEMS: MenuItem[] = [
     category: "Makanan",
     subCategory: "Nasi",
     price: 20000,
-    description: "Nasi dan telur omelette dengan topping sarden.",
+    description: "Nasi dan telur dadar dengan pelengkap sarden.",
     isAvailable: true
   },
   {
@@ -167,7 +167,7 @@ export const MENU_ITEMS: MenuItem[] = [
     category: "Makanan",
     subCategory: "Mie",
     price: 25000,
-    description: "Mie goreng dengan bumbu spesial, pakcoy, kerupuk terasi, topping ayam popcorn, dan sambal bawang.",
+    description: "Mi goreng dengan bumbu spesial, pakcoy, kerupuk terasi, ayam popcorn, dan sambal bawang.",
     isAvailable: true
   },
   {
@@ -176,7 +176,7 @@ export const MENU_ITEMS: MenuItem[] = [
     category: "Makanan",
     subCategory: "Mie",
     price: 28000,
-    description: "Mie goreng dengan bumbu spesial, pakcoy, kerupuk terasi, topping ayam katsu, dan sambal bawang.",
+    description: "Mi goreng dengan bumbu spesial, pakcoy, kerupuk terasi, ayam katsu, dan sambal bawang.",
     image: mieKatsuImage,
     isAvailable: true
   },
@@ -186,7 +186,7 @@ export const MENU_ITEMS: MenuItem[] = [
     category: "Makanan",
     subCategory: "Mie",
     price: 20000,
-    description: "Mie kuah susu dengan cita rasa kare, telur rebus, pakcoy, nori, dan bawang goreng.",
+    description: "Mi kuah susu dengan cita rasa kare, telur rebus, pakcoy, rumput laut, dan bawang goreng.",
     isAvailable: true
   },
   {
@@ -244,7 +244,7 @@ export const MENU_ITEMS: MenuItem[] = [
     category: "Camilan",
     subCategory: "Camilan",
     price: 28000,
-    description: "Kentang goreng, gyoza, spring roll, dan onion ring.",
+    description: "Kentang goreng, gyoza, lumpia, dan bawang bombai goreng.",
     badge: "Favorit",
     isAvailable: true
   },
@@ -254,7 +254,7 @@ export const MENU_ITEMS: MenuItem[] = [
     category: "Camilan",
     subCategory: "Camilan",
     price: 28000,
-    description: "Roti panggang klasik, sosis, lettuce, timun, tomat, jagung, dan telur omelette.",
+    description: "Roti panggang klasik, sosis, selada, timun, tomat, jagung, dan telur dadar.",
     isAvailable: true
   },
   {
@@ -329,7 +329,7 @@ export const MENU_ITEMS: MenuItem[] = [
     category: "Camilan",
     subCategory: "Camilan",
     price: 8000,
-    description: "Pilihan topping: keju, gula bubuk, atau cokelat meses.",
+    description: "Pilihan taburan: keju, gula bubuk, atau cokelat meses.",
     isAvailable: true,
     variants: ["Keju", "Gula Bubuk", "Cokelat Meses"]
   },
@@ -358,7 +358,7 @@ export const MENU_ITEMS: MenuItem[] = [
     price: 20000,
     image: kopiSusuImage,
     isAvailable: true,
-    variants: ["Ice"]
+    variants: ["Es"]
   },
   {
     id: "m-29",
@@ -367,7 +367,7 @@ export const MENU_ITEMS: MenuItem[] = [
     subCategory: "Kopi",
     price: 20000,
     isAvailable: true,
-    variants: ["Ice"]
+    variants: ["Es"]
   },
   {
     id: "m-30",
@@ -376,7 +376,7 @@ export const MENU_ITEMS: MenuItem[] = [
     subCategory: "Kopi",
     price: 20000,
     isAvailable: true,
-    variants: ["Ice"]
+    variants: ["Es"]
   },
   {
     id: "m-31",
@@ -385,7 +385,7 @@ export const MENU_ITEMS: MenuItem[] = [
     subCategory: "Kopi",
     price: 16000,
     isAvailable: true,
-    variants: ["Ice"]
+    variants: ["Es"]
   },
   {
     id: "m-32",
@@ -394,7 +394,7 @@ export const MENU_ITEMS: MenuItem[] = [
     subCategory: "Kopi",
     price: 13000,
     isAvailable: true,
-    variants: ["Ice"]
+    variants: ["Es"]
   },
   {
     id: "m-33",
@@ -403,7 +403,7 @@ export const MENU_ITEMS: MenuItem[] = [
     subCategory: "Kopi",
     price: 16000,
     isAvailable: true,
-    variants: ["Hot"]
+    variants: ["Panas"]
   },
   {
     id: "m-34",
@@ -412,7 +412,7 @@ export const MENU_ITEMS: MenuItem[] = [
     subCategory: "Kopi",
     price: 12000,
     isAvailable: true,
-    variants: ["Hot"]
+    variants: ["Panas"]
   },
   {
     id: "m-35",
@@ -421,7 +421,7 @@ export const MENU_ITEMS: MenuItem[] = [
     subCategory: "Kopi",
     price: 8000,
     isAvailable: true,
-    variants: ["Hot"]
+    variants: ["Panas"]
   },
   {
     id: "m-36",
@@ -445,8 +445,8 @@ export const MENU_ITEMS: MenuItem[] = [
     category: "Minuman",
     subCategory: "Non Kopi",
     priceOptions: [
-      { label: "Ice", price: 18000 },
-      { label: "Hot", price: 18000 }
+      { label: "Es", price: 18000 },
+      { label: "Panas", price: 18000 }
     ],
     image: kopiSusuImage,
     isAvailable: true
@@ -457,8 +457,8 @@ export const MENU_ITEMS: MenuItem[] = [
     category: "Minuman",
     subCategory: "Non Kopi",
     priceOptions: [
-      { label: "Ice", price: 15000 },
-      { label: "Hot", price: 18000 }
+      { label: "Es", price: 15000 },
+      { label: "Panas", price: 18000 }
     ],
     isAvailable: true
   },
@@ -468,8 +468,8 @@ export const MENU_ITEMS: MenuItem[] = [
     category: "Minuman",
     subCategory: "Non Kopi",
     priceOptions: [
-      { label: "Ice", price: 18000 },
-      { label: "Hot", price: 20000 }
+      { label: "Es", price: 18000 },
+      { label: "Panas", price: 20000 }
     ],
     isAvailable: true
   },
@@ -479,8 +479,8 @@ export const MENU_ITEMS: MenuItem[] = [
     category: "Minuman",
     subCategory: "Non Kopi",
     priceOptions: [
-      { label: "Ice", price: 18000 },
-      { label: "Hot", price: 20000 }
+      { label: "Es", price: 18000 },
+      { label: "Panas", price: 20000 }
     ],
     isAvailable: true
   },
@@ -546,8 +546,8 @@ export const MENU_ITEMS: MenuItem[] = [
     category: "Minuman",
     subCategory: "Teh & Tradisional",
     priceOptions: [
-      { label: "Ice", price: 12000 },
-      { label: "Hot", price: 12000 }
+      { label: "Es", price: 12000 },
+      { label: "Panas", price: 12000 }
     ],
     isAvailable: true
   },
@@ -557,8 +557,8 @@ export const MENU_ITEMS: MenuItem[] = [
     category: "Minuman",
     subCategory: "Teh & Tradisional",
     priceOptions: [
-      { label: "Ice", price: 15000 },
-      { label: "Hot", price: 15000 }
+      { label: "Es", price: 15000 },
+      { label: "Panas", price: 15000 }
     ],
     isAvailable: true
   },
@@ -568,8 +568,8 @@ export const MENU_ITEMS: MenuItem[] = [
     category: "Minuman",
     subCategory: "Teh & Tradisional",
     priceOptions: [
-      { label: "Ice", price: 15000 },
-      { label: "Hot", price: 15000 }
+      { label: "Es", price: 15000 },
+      { label: "Panas", price: 15000 }
     ],
     isAvailable: true
   },
@@ -579,8 +579,8 @@ export const MENU_ITEMS: MenuItem[] = [
     category: "Minuman",
     subCategory: "Teh & Tradisional",
     priceOptions: [
-      { label: "Ice", price: 8000 },
-      { label: "Hot", price: 8000 }
+      { label: "Es", price: 8000 },
+      { label: "Panas", price: 8000 }
     ],
     isAvailable: true
   },
@@ -631,24 +631,24 @@ export const formatMenuPrice = (item: MenuItem): string => {
 export const PROMOTIONS: Promotion[] = [
   {
     promotion_id: "promo-01",
-    promotion_name: "Paket Belajar Hemat (Combo Nasi + Kopi)",
+    promotion_name: "Paket Belajar Hemat (Paket Nasi + Kopi)",
     subtitle: "Pilihan Nasi Favorit + Kopi Aren Segar",
-    description: "Nikmati kombinasi mengenyangkan Nasi Ayam Bawang 4.0 / Nasi Ayam Mataholic plus Kopi Aren dingin dengan harga spesial hemat.",
+    description: "Nikmati paduan mengenyangkan Nasi Ayam Bawang 4.0 atau Nasi Ayam Mataholic dengan Kopi Aren dingin dengan harga spesial hemat.",
     discount_tag: "Hemat Rp 6.000",
-    start_date: "01 Nov 2026",
-    end_date: "30 Nov 2026",
+    start_date: "01 November 2026",
+    end_date: "30 November 2026",
     status: "active",
     terms_and_conditions: [
       "Berlaku setiap hari dari jam 10:00 hingga 21:00 WIB.",
-      "Berlaku untuk dine-in di cabang Ketintang maupun Pandugo.",
+      "Berlaku untuk makan di tempat di cabang Ketintang maupun Pandugo.",
       "Tidak dapat digabungkan dengan promo potongan mahasiswa lainnya.",
       "Selama persediaan bahan harian masih tersedia."
     ]
   },
   {
     promotion_id: "promo-02",
-    promotion_name: "Diskon 15% Student & WFA Day",
-    subtitle: "Khusus Pelajar, Mahasiswa & Pekerja Remote",
+    promotion_name: "Diskon 15% Hari Pelajar, Mahasiswa & Pekerja Jarak Jauh",
+    subtitle: "Khusus pelajar, mahasiswa, dan pekerja jarak jauh",
     description: "Cukup tunjukkan Kartu Tanda Mahasiswa (KTM) atau kartu pelajar aktif Anda ke kasir saat memesan menu makanan dan minuman apa saja.",
     discount_tag: "Diskon 15%",
     start_date: "Setiap Senin - Kamis",
@@ -657,17 +657,17 @@ export const PROMOTIONS: Promotion[] = [
     terms_and_conditions: [
       "Wajib menunjukkan kartu mahasiswa/pelajar fisik atau digital yang masih berlaku.",
       "Berlaku untuk transaksi minimal Rp 30.000.",
-      "Berlaku khusus pemesanan makan di tempat (dine-in).",
+      "Berlaku khusus untuk pemesanan makan di tempat.",
       "Berlaku di kedua cabang: Dee Aksara Ketintang & Pandugo."
     ]
   },
   {
     promotion_id: "promo-03",
-    promotion_name: "Nongkrong Sharing Platter & 2 Iced Tea",
-    subtitle: "Platter Lengkap + 2 Es Teh Buat Berdua",
-    description: "Momen ngobrol bareng teman makin seru dengan Platter Laris (kentang, gyoza, spring roll, dan onion ring) ditambah 2 gelas es teh.",
+    promotion_name: "Paket Nongkrong Berbagi dan 2 Es Teh",
+    subtitle: "Paket lengkap dan 2 es teh untuk berdua",
+    description: "Momen ngobrol bareng teman makin seru dengan Paket Laris (kentang, gyoza, lumpia, dan bawang bombai goreng) ditambah 2 gelas es teh.",
     discount_tag: "Hemat Rp 10.000",
-    start_date: "01 Nov 2026",
+    start_date: "01 November 2026",
     end_date: "15 Des 2026",
     status: "active",
     terms_and_conditions: [

@@ -285,12 +285,12 @@ export const CashierView: React.FC<{
               ) : <div className="rounded-2xl border border-dashed border-[#263A3A]/15 bg-white p-10 text-center text-xs text-[#263A3A]/55">Menu tidak ditemukan.</div>}
             </section>
 
-            <aside className="rounded-2xl border border-[#263A3A]/8 bg-white shadow-sm xl:sticky xl:top-5">
+            <aside className="max-h-[calc(100vh-2.5rem)] overflow-y-auto overscroll-contain rounded-2xl border border-[#263A3A]/8 bg-white shadow-sm xl:sticky xl:top-5">
               <div className="flex items-center justify-between border-b border-[#263A3A]/8 px-5 py-4">
                 <div className="flex items-center gap-2"><ShoppingBag className="h-4 w-4 text-[#1F9998]" /><h2 className="font-heading text-sm font-semibold">Pesanan</h2></div>
                 <span className="rounded-full bg-[#E3EDE9] px-2.5 py-1 text-[10px] font-semibold text-[#167271]">{itemCount} item</span>
               </div>
-              <div className="max-h-85 min-h-30 space-y-3 overflow-y-auto px-5 py-4">
+              <div className="space-y-3 px-5 py-4">
                 {cart.length ? cart.map((item) => (
                   <div key={item.key} className="flex items-start gap-2 border-b border-[#263A3A]/6 pb-3 last:border-0">
                     <div className="min-w-0 flex-1">

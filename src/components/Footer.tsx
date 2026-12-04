@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowUpRight, Instagram } from 'lucide-react';
+import { ArrowUpRight, Instagram, LockKeyhole } from 'lucide-react';
 import { BUSINESS_INFO } from '../data/deeAksaraData';
 
 interface FooterProps {
@@ -94,7 +94,17 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenWhatsApp }) =>
         {/* Hak cipta */}
         <div className="pt-8 border-t border-[#263A3A]/8 flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] text-[#263A3A]/50">
           <p>© {new Date().getFullYear()} Dee Aksara. Hak cipta dilindungi.</p>
-          <p>Situs web promosi dan menu digital resmi</p>
+          <div className="flex items-center gap-4">
+            <p>Situs web promosi dan menu digital resmi</p>
+            <button
+              type="button"
+              onClick={() => onNavigate('login')}
+              className="inline-flex items-center gap-1 text-[#263A3A]/45 transition-colors hover:text-[#167271]"
+            >
+              <LockKeyhole className="h-3 w-3" />
+              Login staf
+            </button>
+          </div>
         </div>
 
       </div>

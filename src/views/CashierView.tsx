@@ -6,47 +6,13 @@ import {
 } from 'lucide-react';
 import { BUSINESS_INFO, MENU_CATEGORIES, MENU_ITEMS, MenuItem, formatRupiah } from '../data/deeAksaraData';
 import { createPosAccount, getPosAccounts, PosSession } from '../data/posAuth';
+import { isSale, SALES_PERIODS, summarizeSales } from '../data/posSales';
+import type { OrderLine, PaymentMethod, Period, Sale } from '../data/posSales';
 import foodImage from '../assets/images/food_nasi_ayam_bawang_1793449600900.webp';
 import snackImage from '../assets/images/food_mie_baper_katsu_1793449602443.webp';
 import beverageImage from '../assets/images/beverage_kopi_susu_matcha_1793449602583.webp';
 
-type PaymentMethod = 'Tunai' | 'QRIS' | 'Transfer';
-type Period = 'Hari ini' | '7 hari' | '1 bulan' | 'Semua';
-type OrderLine = {
-  key: string;
-  menuId: string;
-  name: string;
-  option?: string;
-  variant?: string;
-  price: number;
-  quantity: number;
-};
-type Sale = {
-  id: string;
-  createdAt: string;
-  branch: string;
-  cashierName?: string;
-  customerName?: string;
-  items: OrderLine[];
-  total: number;
-  paymentMethod: PaymentMethod;
-  paid: number;
-  change: number;
-};
-
 const SALES_STORAGE_KEY = 'dee-aksara-sales-v1';
-const periods: Period[] = ['Hari ini', '7 hari', '1 bulan', 'Semua'];
-
-const isSale = (value: unknown): value is Sale => {
-  if (!value || typeof value !== 'object') return false;
-  const sale = value as Partial<Sale>;
-  return typeof sale.id === 'string'
-    && typeof sale.createdAt === 'string'
-    && typeof sale.branch === 'string'
-    && typeof sale.total === 'number'
-    && Array.isArray(sale.items)
-    && sale.items.every((item) => item && typeof item.name === 'string' && typeof item.price === 'number' && typeof item.quantity === 'number');
-};
 
 const currency = (amount: number) => formatRupiah(amount);
 const parseAmount = (value: string) => Number(value.replace(/\D/g, '')) || 0;
@@ -60,17 +26,6 @@ const getPrice = (item: MenuItem, option?: string) =>
 
 const formatDate = (date: Date, options: Intl.DateTimeFormatOptions = {}) =>
   new Intl.DateTimeFormat('id-ID', { day: 'numeric', month: 'short', ...options }).format(date);
-
-function isInPeriod(sale: Sale, period: Period, now: Date) {
-  if (period === 'Semua') return true;
-  const date = new Date(sale.createdAt);
-  const start = new Date(now);
-  start.setHours(0, 0, 0, 0);
-  if (period === 'Hari ini') return date >= start && date <= now;
-  if (period === '7 hari') start.setDate(start.getDate() - 6);
-  if (period === '1 bulan') start.setMonth(start.getMonth() - 1);
-  return date >= start && date <= now;
-}
 
 export const CashierView: React.FC<{
   page: 'cashier' | 'admin';
@@ -208,43 +163,11 @@ export const CashierView: React.FC<{
   };
 
   const now = new Date();
-  const periodSales = sales.filter((sale) =>
-    isInPeriod(sale, period, now) && (adminBranch === 'Semua cabang' || sale.branch === adminBranch)
-  );
-  const revenue = periodSales.reduce((sum, sale) => sum + sale.total, 0);
-  const soldItems = periodSales.reduce((sum, sale) => sum + sale.items.reduce((count, item) => count + item.quantity, 0), 0);
-  const averageOrder = periodSales.length ? Math.round(revenue / periodSales.length) : 0;
-  const chartDays = Array.from({ length: 7 }, (_, index) => {
-    const date = new Date(now);
-    date.setHours(0, 0, 0, 0);
-    date.setDate(date.getDate() - (6 - index));
-    const dayRevenue = sales
-      .filter((sale) => new Date(sale.createdAt).toDateString() === date.toDateString())
-      .filter((sale) => adminBranch === 'Semua cabang' || sale.branch === adminBranch)
-      .reduce((sum, sale) => sum + sale.total, 0);
-    return { date, revenue: dayRevenue };
-  });
-  const maxChartRevenue = Math.max(...chartDays.map((day) => day.revenue), 1);
-  const itemSalesMap = new Map<string, { name: string; quantity: number; revenue: number }>();
-  for (const sale of periodSales) {
-    for (const item of sale.items) {
-      const variation = item.option ?? item.variant;
-      const key = `${item.menuId}:${variation ?? ''}`;
-      const current = itemSalesMap.get(key) ?? {
-        name: variation ? `${item.name} · ${variation}` : item.name,
-        quantity: 0,
-        revenue: 0,
-      };
-      current.quantity += item.quantity;
-      current.revenue += item.price * item.quantity;
-      itemSalesMap.set(key, current);
-    }
-  }
-  const itemSales = Array.from(itemSalesMap.values()).sort((left, right) =>
-    right.quantity - left.quantity || right.revenue - left.revenue
-  );
-  const topItemSales = itemSales.slice(0, 10);
-  const maxItemQuantity = Math.max(...topItemSales.map((item) => item.quantity), 1);
+  const analytics = summarizeSales(sales, period, adminBranch, now);
+  const {
+    periodSales, revenue, soldItems, averageOrder, chartDays,
+    maxChartRevenue, itemSales, topItemSales, maxItemQuantity,
+  } = analytics;
 
   const printInvoice = (sale: Sale) => {
     setLastReceipt(sale);
@@ -411,7 +334,7 @@ export const CashierView: React.FC<{
           <section>
             <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
               <div className="flex flex-wrap gap-2">
-                {periods.map((item) => <button key={item} onClick={() => setPeriod(item)} className={`rounded-lg px-3.5 py-2 text-[11px] font-semibold ${period === item ? 'bg-[#263A3A] text-white' : 'border border-[#263A3A]/10 bg-white text-[#263A3A]/60'}`}>{item}</button>)}
+                {SALES_PERIODS.map((item) => <button key={item} onClick={() => setPeriod(item)} className={`rounded-lg px-3.5 py-2 text-[11px] font-semibold ${period === item ? 'bg-[#263A3A] text-white' : 'border border-[#263A3A]/10 bg-white text-[#263A3A]/60'}`}>{item}</button>)}
               </div>
               <select aria-label="Filter cabang" value={adminBranch} onChange={(event) => setAdminBranch(event.target.value)} className="rounded-lg border border-[#263A3A]/10 bg-white px-3 py-2 text-xs outline-none focus:border-[#1F9998]">
                 <option>Semua cabang</option>{BUSINESS_INFO.branches.map((item) => <option key={item.id}>{item.name}</option>)}

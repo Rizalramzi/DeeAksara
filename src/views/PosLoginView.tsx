@@ -52,7 +52,7 @@ export const PosLoginView: React.FC<PosLoginViewProps> = ({ onAuthenticated, onN
 
   return (
     <main className="flex min-h-screen items-center justify-center bg-[#F4F6F5] px-4 py-10 text-[#263A3A]">
-      <div className="w-full max-w-[420px]">
+      <div className="w-full max-w-105">
         <button onClick={() => onNavigate('home')} className="mb-5 inline-flex items-center gap-1.5 text-xs font-medium text-[#263A3A]/60 hover:text-[#167271]">
           <ArrowLeft className="h-3.5 w-3.5" />Kembali ke situs Dee Aksara
         </button>

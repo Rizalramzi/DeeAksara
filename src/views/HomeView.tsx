@@ -63,7 +63,7 @@ export const HomeView: React.FC<HomeViewProps> = ({
         </div>
 
         {/* Foto suasana */}
-        <div className="relative rounded-2xl overflow-hidden border border-[#263A3A]/10 bg-[#EAE8E1] aspect-16/9 sm:aspect-21/10 shadow-xs">
+        <div className="relative rounded-2xl overflow-hidden border border-[#263A3A]/10 bg-[#EAE8E1] aspect-video sm:aspect-21/10 shadow-xs">
           <img
             src={heroImage}
             alt="Pengunjung Dee Aksara menikmati minuman bersama"

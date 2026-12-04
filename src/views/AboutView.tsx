@@ -8,10 +8,9 @@ import kopiSusuImage from '../assets/images/beverage_kopi_susu_matcha_1793449602
 
 interface AboutViewProps {
   onNavigate: (view: string) => void;
-  onOpenWhatsApp: (branchName?: string) => void;
 }
 
-export const AboutView: React.FC<AboutViewProps> = ({ onNavigate, onOpenWhatsApp }) => {
+export const AboutView: React.FC<AboutViewProps> = ({ onNavigate }) => {
   return (
     <div className="max-w-4xl mx-auto px-8 sm:px-10 py-10 sm:py-16 space-y-16">
       

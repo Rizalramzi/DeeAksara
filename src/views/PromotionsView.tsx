@@ -1,15 +1,8 @@
 import React, { useState } from 'react';
-import { Calendar, ChevronDown, ChevronUp, ArrowUpRight } from 'lucide-react';
+import { ChevronDown, ChevronUp, ArrowUpRight } from 'lucide-react';
 import { PROMOTIONS, Promotion, BUSINESS_INFO } from '../data/deeAksaraData';
 
-interface PromotionsViewProps {
-  onOpenWhatsApp: (branchName?: string) => void;
-  onNavigate: (view: string) => void;
-}
-
-export const PromotionsView: React.FC<PromotionsViewProps> = ({
-  onOpenWhatsApp
-}) => {
+export const PromotionsView: React.FC = () => {
   const [expandedId, setExpandedId] = useState<string | null>(PROMOTIONS[0]?.promotion_id || null);
 
   const toggleTerms = (id: string) => {

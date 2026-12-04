@@ -3,19 +3,19 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import React, { Suspense, lazy, useState, useEffect } from 'react';
+import { Suspense, lazy, useState, useEffect } from 'react';
 import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
 import { WhatsAppModal } from './components/WhatsAppModal';
 import { ProductDetailModal } from './components/ProductDetailModal';
 import { HomeView } from './views/HomeView';
-import { CashierView } from './views/CashierView';
-import { PosLoginView } from './views/PosLoginView';
 import { MenuItem } from './data/deeAksaraData';
 import { clearPosSession, getPosSession, PosSession, savePosSession } from './data/posAuth';
 import { MessageCircle } from 'lucide-react';
 
 const MenuView = lazy(() => import('./views/MenuView').then(({ MenuView }) => ({ default: MenuView })));
+const CashierView = lazy(() => import('./views/CashierView').then(({ CashierView }) => ({ default: CashierView })));
+const PosLoginView = lazy(() => import('./views/PosLoginView').then(({ PosLoginView }) => ({ default: PosLoginView })));
 const PromotionsView = lazy(() => import('./views/PromotionsView').then(({ PromotionsView }) => ({ default: PromotionsView })));
 const AboutView = lazy(() => import('./views/AboutView').then(({ AboutView }) => ({ default: AboutView })));
 const BranchesView = lazy(() => import('./views/BranchesView').then(({ BranchesView }) => ({ default: BranchesView })));
@@ -161,12 +161,21 @@ export default function App() {
   };
 
   if (currentView === 'login') {
-    return <PosLoginView onAuthenticated={handlePosLogin} onNavigate={handleNavigate} />;
+    return (
+      <Suspense fallback={<div className="min-h-screen bg-[#F4F6F5]" role="status" aria-label="Memuat halaman login" />}>
+        <PosLoginView onAuthenticated={handlePosLogin} onNavigate={handleNavigate} />
+      </Suspense>
+    );
   }
 
   if (currentView === 'cashier' || currentView === 'admin') {
-    if (!posUser) return <PosLoginView onAuthenticated={handlePosLogin} onNavigate={handleNavigate} />;
-    return <CashierView page={currentView} currentUser={posUser} onNavigate={handleNavigate} onLogout={handlePosLogout} />;
+    return (
+      <Suspense fallback={<div className="min-h-screen bg-[#F4F6F5]" role="status" aria-label="Memuat halaman POS" />}>
+        {!posUser
+          ? <PosLoginView onAuthenticated={handlePosLogin} onNavigate={handleNavigate} />
+          : <CashierView page={currentView} currentUser={posUser} onNavigate={handleNavigate} onLogout={handlePosLogout} />}
+      </Suspense>
+    );
   }
 
   return (
@@ -230,17 +239,11 @@ export default function App() {
             />
           )}
 
-          {currentView === 'promotions' && (
-            <PromotionsView
-              onNavigate={handleNavigate}
-              onOpenWhatsApp={handleOpenWhatsApp}
-            />
-          )}
+          {currentView === 'promotions' && <PromotionsView />}
 
           {currentView === 'about' && (
             <AboutView
               onNavigate={handleNavigate}
-              onOpenWhatsApp={handleOpenWhatsApp}
             />
           )}
 

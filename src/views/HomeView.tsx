@@ -4,7 +4,6 @@ import { BUSINESS_INFO, MENU_ITEMS, PROMOTIONS, MenuItem } from '../data/deeAksa
 import { ProductCard } from '../components/ProductCard';
 import heroImage from '../assets/images/hero_dee_aksara_moments.jpg';
 import outdoorImage from '../assets/images/gallery_dee_aksara_outdoor.webp';
-import interiorImage from '../assets/images/gallery_dee_aksara_interior.webp';
 import diningImage from '../assets/images/gallery_dee_aksara_dining.webp';
 import barImage from '../assets/images/gallery_dee_aksara_bar.webp';
 

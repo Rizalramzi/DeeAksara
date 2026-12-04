@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Clock, ExternalLink, Copy, Check, MapPin, ArrowUpRight } from 'lucide-react';
+import { Clock, ExternalLink, Copy, Check, ArrowUpRight } from 'lucide-react';
 import { BUSINESS_INFO, Branch } from '../data/deeAksaraData';
 
 interface BranchesViewProps {

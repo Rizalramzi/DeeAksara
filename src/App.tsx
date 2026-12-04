@@ -9,7 +9,10 @@ import { Footer } from './components/Footer';
 import { WhatsAppModal } from './components/WhatsAppModal';
 import { ProductDetailModal } from './components/ProductDetailModal';
 import { HomeView } from './views/HomeView';
+import { CashierView } from './views/CashierView';
+import { PosLoginView } from './views/PosLoginView';
 import { MenuItem } from './data/deeAksaraData';
+import { clearPosSession, getPosSession, PosSession, savePosSession } from './data/posAuth';
 import { MessageCircle } from 'lucide-react';
 
 const MenuView = lazy(() => import('./views/MenuView').then(({ MenuView }) => ({ default: MenuView })));
@@ -25,6 +28,9 @@ const viewPaths: Record<string, string> = {
   about: '/cerita',
   branches: '/cabang',
   gallery: '/galeri',
+  cashier: '/kasir',
+  admin: '/admin',
+  login: '/login',
 };
 const pathViews: Record<string, string> = {
   '/': 'home',
@@ -33,6 +39,9 @@ const pathViews: Record<string, string> = {
   '/cerita': 'about',
   '/cabang': 'branches',
   '/galeri': 'gallery',
+  '/kasir': 'cashier',
+  '/admin': 'admin',
+  '/login': 'login',
 };
 
 const pageMetadata: Record<string, { title: string; description: string }> = {
@@ -59,11 +68,20 @@ const pageMetadata: Record<string, { title: string; description: string }> = {
   gallery: {
     title: 'Galeri Dee Aksara | Suasana dan Sajian Kafe',
     description: 'Lihat suasana kafe dan pilihan sajian Dee Aksara di Ketintang dan Pandugo, Surabaya.'
+  },
+  cashier: {
+    title: 'Kasir POS | Dee Aksara',
+    description: 'Catat pesanan, proses pembayaran, dan cetak struk Dee Aksara.'
+  },
+  admin: {
+    title: 'Statistik Penjualan | Dee Aksara',
+    description: 'Pantau statistik transaksi dan penjualan Dee Aksara.'
   }
 };
 
 export default function App() {
   const [currentView, setCurrentView] = useState<string>('home');
+  const [posUser, setPosUser] = useState<PosSession | null>(() => getPosSession());
   const [selectedProduct, setSelectedProduct] = useState<MenuItem | null>(null);
   const [isWhatsAppOpen, setIsWhatsAppOpen] = useState(false);
   const [whatsAppBranch, setWhatsAppBranch] = useState<string | undefined>(undefined);
@@ -74,21 +92,28 @@ export default function App() {
       const legacyHash = window.location.hash.slice(1).toLowerCase();
       const legacyView = viewPaths[legacyHash] ? legacyHash : undefined;
       const pathname = window.location.pathname.toLowerCase().replace(/\/+$/, '') || '/';
-      const view = legacyView ?? pathViews[pathname];
+      const requestedView = legacyView ?? pathViews[pathname] ?? 'home';
+      let view = requestedView;
 
-      if (legacyView) {
-        window.history.replaceState(null, '', viewPaths[legacyView]);
-      } else if (!view) {
-        window.history.replaceState(null, '', '/');
+      if (requestedView === 'login' && posUser) {
+        view = posUser.role;
+      } else if (requestedView === 'admin' || requestedView === 'cashier') {
+        view = !posUser ? 'login' : posUser.role;
       }
 
-      setCurrentView(view ?? 'home');
+      if (legacyView) {
+        window.history.replaceState(null, '', viewPaths[view]);
+      } else if (pathname !== viewPaths[view]) {
+        window.history.replaceState(null, '', viewPaths[view]);
+      }
+
+      setCurrentView(view);
     };
 
     syncLocation();
     window.addEventListener('popstate', syncLocation);
     return () => window.removeEventListener('popstate', syncLocation);
-  }, []);
+  }, [posUser]);
 
   useEffect(() => {
     const metadata = pageMetadata[currentView] ?? pageMetadata.home;
@@ -101,8 +126,14 @@ export default function App() {
   }, [currentView]);
 
   const handleNavigate = (view: string) => {
-    const path = viewPaths[view] ?? '/';
-    setCurrentView(pathViews[path]);
+    let targetView = view;
+    if (view === 'login' && posUser) {
+      targetView = posUser.role;
+    } else if (view === 'admin' || view === 'cashier') {
+      targetView = !posUser ? 'login' : posUser.role;
+    }
+    const path = viewPaths[targetView] ?? '/';
+    setCurrentView(targetView);
     if (window.location.pathname !== path) {
       window.history.pushState(null, '', path);
     }
@@ -113,6 +144,30 @@ export default function App() {
     setWhatsAppBranch(branchName);
     setIsWhatsAppOpen(true);
   };
+
+  const handlePosLogin = (session: PosSession) => {
+    savePosSession(session);
+    setPosUser(session);
+    const targetView = session.role;
+    setCurrentView(targetView);
+    window.history.pushState(null, '', viewPaths[targetView]);
+  };
+
+  const handlePosLogout = () => {
+    clearPosSession();
+    setPosUser(null);
+    setCurrentView('login');
+    window.history.pushState(null, '', viewPaths.login);
+  };
+
+  if (currentView === 'login') {
+    return <PosLoginView onAuthenticated={handlePosLogin} onNavigate={handleNavigate} />;
+  }
+
+  if (currentView === 'cashier' || currentView === 'admin') {
+    if (!posUser) return <PosLoginView onAuthenticated={handlePosLogin} onNavigate={handleNavigate} />;
+    return <CashierView page={currentView} currentUser={posUser} onNavigate={handleNavigate} onLogout={handlePosLogout} />;
+  }
 
   return (
     <div className="min-h-screen flex flex-col bg-[#F7F5F0] text-[#263A3A] font-body selection:bg-[#1F9998] selection:text-white">
